@@ -3,7 +3,6 @@ package com.example.components.dialog;
 import com.example.components.Item;
 import com.example.components.MaterialSymbol;
 import com.example.theme.MenuBarItemTheme;
-import com.vaadin.flow.component.Text;
 import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.contextmenu.MenuItem;
 import com.vaadin.flow.component.contextmenu.SubMenu;
@@ -13,7 +12,6 @@ import com.vaadin.flow.theme.lumo.LumoUtility.BorderRadius;
 import com.vaadin.flow.theme.lumo.LumoUtility.IconSize;
 import com.vaadin.flow.theme.lumo.LumoUtility.Margin;
 import com.vaadin.flow.theme.lumo.LumoUtility.TextColor;
-
 
 public class UserMenuBar extends MenuBar {
 
@@ -52,14 +50,6 @@ public class UserMenuBar extends MenuBar {
         MenuItem item = menu.addItem(new Item(text, symbol, IconSize.SMALL, TextColor.SECONDARY));
         item.addThemeNames(MenuBarItemTheme.NO_CHECKMARK);
         return item;
-    }
-
-    private MenuItem createMenuItem(SubMenu menu, String text, String value, MaterialSymbol symbol) {
-        Item item = new Item(text, symbol, IconSize.SMALL, TextColor.SECONDARY);
-        item.add(new Text(value));
-        MenuItem menuItem = menu.addItem(new Item(text, symbol, IconSize.SMALL, TextColor.SECONDARY));
-        menuItem.addThemeNames(MenuBarItemTheme.NO_CHECKMARK);
-        return menuItem;
     }
 
     public enum Theme {

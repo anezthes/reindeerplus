@@ -2,25 +2,28 @@ package com.example.components;
 
 import com.example.util.Font;
 import com.example.util.HeadingLevel;
+import com.example.util.UtilityClass;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.theme.lumo.LumoUtility.Background;
 import com.vaadin.flow.theme.lumo.LumoUtility.Padding;
 
+/**
+ * A header for a grid, with a title and actions. When associated with a grid, it switches to a selection state
+ * (item count and context actions) while rows are selected.
+ */
 public class GridHeader extends Layout {
 
-    private String title;
-    private Layout actions;
-
+    private final String title;
+    private final Layout actions;
     private Component heading;
-    private Font.Size headingFontSize;
+    private Font.Size headingFontSize = Font.Size.LARGE;
     private Font.Weight headingFontWeight;
 
-    private Component[] defaultActions;
-    private Component[] contextActions;
+    private Component[] defaultActions = {};
+    private Component[] contextActions = {};
 
     private Grid<?> grid;
-    private boolean isEmpty;
 
     /**
      * Creates a grid header with the specified title using the default H2 heading level.
@@ -33,9 +36,17 @@ public class GridHeader extends Layout {
      * Creates a grid header with the specified title and semantic heading level.
      */
     public GridHeader(String title, HeadingLevel level) {
-        initStyles();
-        initHeading(title, level);
-        initActions();
+        this.title = title;
+
+        addClassNames(Padding.End.SMALL, Padding.Start.MEDIUM, Padding.Vertical.SMALL);
+        setAlignItems(AlignItems.CENTER);
+        setJustifyContent(JustifyContent.BETWEEN);
+
+        setHeading(title, level);
+        updateHeadingStyles();
+
+        this.actions = new Layout();
+        this.actions.setGap(Gap.SMALL);
 
         add(this.heading, this.actions);
     }
@@ -55,28 +66,11 @@ public class GridHeader extends Layout {
         setGrid(grid);
     }
 
-    private void initStyles() {
-        addClassNames(Padding.End.SMALL, Padding.Start.MEDIUM, Padding.Vertical.SMALL);
-        setAlignItems(AlignItems.CENTER);
-        setJustifyContent(JustifyContent.BETWEEN);
-    }
-
-    private void initHeading(String title, HeadingLevel level) {
-        this.title = title;
-        setHeading(title, level);
-        setHeadingFontSize(Font.Size.LARGE);
-    }
-
-    private void initActions() {
-        this.actions = new Layout();
-        this.actions.setGap(Gap.SMALL);
-    }
-
     /**
-     * Sets the heading text and semantic level.
+     * Sets the heading text and semantic level. The heading keeps its font size, weight and id.
      */
     public void setHeading(String title, HeadingLevel level) {
-        Component heading = level.getComponent(title);
+        Component heading = level.create(title, this.heading);
         if (this.heading != null) {
             replace(this.heading, heading);
         }
@@ -94,22 +88,16 @@ public class GridHeader extends Layout {
      * Sets the visual font size of the heading.
      */
     public void setHeadingFontSize(Font.Size fontSize) {
-        if (this.headingFontSize != null) {
-            this.heading.removeClassName(this.headingFontSize.getClassName());
-        }
-        this.heading.addClassNames(fontSize.getClassName());
         this.headingFontSize = fontSize;
+        updateHeadingStyles();
     }
 
     /**
      * Sets the font weight of the heading.
      */
     public void setHeadingFontWeight(Font.Weight fontWeight) {
-        if (this.headingFontWeight != null) {
-            this.heading.removeClassName(this.headingFontWeight.getClassName());
-        }
-        this.heading.addClassNames(fontWeight.getClassName());
         this.headingFontWeight = fontWeight;
+        updateHeadingStyles();
     }
 
     /**
@@ -123,55 +111,20 @@ public class GridHeader extends Layout {
      * Sets the default actions displayed when no grid items are selected.
      */
     public void setDefaultActions(Component... components) {
-        if (this.defaultActions != null) {
-            this.actions.remove(this.defaultActions);
-        }
+        this.actions.remove(this.defaultActions);
         this.actions.add(components);
         this.defaultActions = components;
-        if (this.grid != null) {
-            setVisible(this.grid.getSelectedItems().isEmpty(), this.defaultActions);
-        }
+        updateActionsVisibility();
     }
 
     /**
      * Sets the context actions displayed when grid items are selected.
      */
     public void setContextActions(Component... components) {
-        if (this.contextActions != null) {
-            this.actions.remove(this.contextActions);
-        }
+        this.actions.remove(this.contextActions);
         this.actions.add(components);
         this.contextActions = components;
-        if (this.grid != null) {
-            setVisible(!this.grid.getSelectedItems().isEmpty(), this.contextActions);
-        }
-    }
-
-    /**
-     * Updates the header appearance and action visibility based on grid selection.
-     */
-    private void updateActionsVisibility() {
-        int selectedItems = this.grid.getSelectedItems().size();
-        boolean isEmpty = selectedItems == 0;
-
-        // Always update the heading
-        setHeading(isEmpty ? this.title : selectedItems + " items selected");
-
-        // Update the rest of the UI if the selection state changed
-        if (this.isEmpty != isEmpty) {
-            if (isEmpty) {
-                setHeadingFontSize(Font.Size.LARGE);
-                setHeadingFontWeight(Font.Weight.SEMIBOLD);
-                removeClassNames(Background.PRIMARY_10);
-            } else {
-                setHeadingFontSize(Font.Size.MEDIUM);
-                setHeadingFontWeight(Font.Weight.NORMAL);
-                addClassNames(Background.PRIMARY_10);
-            }
-            setVisible(isEmpty, this.defaultActions);
-            setVisible(!isEmpty, this.contextActions);
-            this.isEmpty = isEmpty;
-        }
+        updateActionsVisibility();
     }
 
     /**
@@ -179,18 +132,47 @@ public class GridHeader extends Layout {
      */
     public void setGrid(Grid<?> grid) {
         this.grid = grid;
-        this.grid.addSelectionListener(e -> updateActionsVisibility());
-        this.isEmpty = this.grid.getSelectedItems().isEmpty();
+        this.grid.addSelectionListener(e -> updateSelectionState());
+        updateSelectionState();
     }
 
     /**
-     * Utility method for setting the visibility of multiple components at once.
+     * Updates the heading, appearance and actions to reflect the grid's selection.
      */
-    private void setVisible(boolean visible, Component... components) {
-        if (components != null) {
-            for (Component component : components) {
-                component.setVisible(visible);
-            }
+    private void updateSelectionState() {
+        int selectedItems = this.grid.getSelectedItems().size();
+
+        setHeading(hasSelection() ? selectedItems + (selectedItems == 1 ? " item selected" : " items selected") : this.title);
+        setClassName(Background.PRIMARY_10, hasSelection());
+        updateHeadingStyles();
+        updateActionsVisibility();
+    }
+
+    private boolean hasSelection() {
+        return this.grid != null && !this.grid.getSelectedItems().isEmpty();
+    }
+
+    /**
+     * The selection count is displayed in a smaller, regular font instead of the heading's own size and weight.
+     */
+    private void updateHeadingStyles() {
+        UtilityClass.set(this.heading, hasSelection() ? Font.Size.MEDIUM : this.headingFontSize);
+        if (hasSelection()) {
+            UtilityClass.set(this.heading, Font.Weight.NORMAL);
+        } else if (this.headingFontWeight != null) {
+            UtilityClass.set(this.heading, this.headingFontWeight);
+        } else {
+            UtilityClass.remove(this.heading, Font.Weight.class);
+        }
+    }
+
+    private void updateActionsVisibility() {
+        boolean hasSelection = hasSelection();
+        for (Component action : this.defaultActions) {
+            action.setVisible(!hasSelection);
+        }
+        for (Component action : this.contextActions) {
+            action.setVisible(hasSelection);
         }
     }
 

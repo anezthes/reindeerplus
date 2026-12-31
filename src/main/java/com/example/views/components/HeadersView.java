@@ -3,11 +3,11 @@ package com.example.views.components;
 import com.example.components.Header;
 import com.example.components.MaterialSymbol;
 import com.example.components.Tag;
-import com.example.components.nav.BreadcrumbItem;
 import com.example.util.Font;
 import com.example.util.HeadingLevel;
 import com.example.views.HomeView;
 import com.example.views.MainLayout;
+import com.vaadin.flow.component.breadcrumbs.BreadcrumbsItem;
 import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -30,8 +30,8 @@ public class HeadersView extends ComponentView {
         addH2("Prefix");
         addPreview(createHeaderWithPrefix());
 
-        addH2("Breadcrumb");
-        addPreview(createHeaderWithBreadcrumb());
+        addH2("Breadcrumbs");
+        addPreview(createHeaderWithBreadcrumbs());
 
         addH2("Details");
         addPreview(createHeaderWithDetails());
@@ -42,7 +42,7 @@ public class HeadersView extends ComponentView {
         addH2("Actions");
         addPreview(createHeaderWithActions());
 
-        addH2("Breadcrumb, details, tabs & actions");
+        addH2("Breadcrumbs, details, tabs & actions");
         addPreview(createHeaderWithAllTheThings());
 
         addH2("Example: user");
@@ -59,11 +59,11 @@ public class HeadersView extends ComponentView {
         return header;
     }
 
-    private Header createHeaderWithBreadcrumb() {
+    private Header createHeaderWithBreadcrumbs() {
         Header header = createHeader();
-        header.setBreadcrumb(
-                new BreadcrumbItem("Home", HomeView.class),
-                new BreadcrumbItem("Headers", HeadersView.class)
+        header.setBreadcrumbs(
+                new BreadcrumbsItem("Home", HomeView.class),
+                new BreadcrumbsItem("Headers")
         );
         return header;
     }
@@ -102,9 +102,9 @@ public class HeadersView extends ComponentView {
         primaryButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
 
         Header header = createHeader();
-        header.setBreadcrumb(
-                new BreadcrumbItem("Home", HomeView.class),
-                new BreadcrumbItem("Headers", HeadersView.class)
+        header.setBreadcrumbs(
+                new BreadcrumbsItem("Home", HomeView.class),
+                new BreadcrumbsItem("Headers")
         );
         header.setDetails(
                 new Tag(MaterialSymbol.DENTISTRY, "Dolor sit"),

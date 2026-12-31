@@ -15,37 +15,45 @@
   text-transform: none;
   white-space: nowrap;
   word-wrap: normal;
+
+  &:is([slot='prefix'], [slot='suffix']) {
+    display: inline-flex;
+    vertical-align: bottom;
+  }
+
+  /*
+   * Lumo's icon size utilities set a fixed width and height, which suits <vaadin-icon>.
+   * Font icons are sized through their font size instead.
+   */
+
+  &:is(.icon-s, .icon-m, .icon-l) {
+    height: auto;
+    width: auto;
+  }
+
+  &.icon-s {
+    --material-symbols-font-size: var(--lumo-icon-size-s);
+  }
+
+  &.icon-m {
+    --material-symbols-font-size: var(--lumo-icon-size-m);
+  }
+
+  &.icon-l {
+    --material-symbols-font-size: var(--lumo-icon-size-l);
+  }
 }
 
-.material-symbols:is([slot='prefix'], [slot='suffix']) {
-  display: inline-flex;
-  vertical-align: bottom;
-}
+/* Side navigation */
 
-.icon-s {
-  --material-symbols-font-size: var(--lumo-icon-size-s);
-    height: calc(var(--lumo-icon-size-s) * 1rem);
-    width: calc(var(--lumo-icon-size-s) * 1rem);
-}
+vaadin-side-nav-item {
+  &:not([current]) .material-symbols {
+    color: var(--material-symbols-color, var(--lumo-secondary-text-color));
+  }
 
-.icon-m {
-  --material-symbols-font-size: var(--lumo-icon-size-m);
-    height: calc(var(--lumo-icon-size-m) * 1rem);
-    width: calc(var(--lumo-icon-size-m) * 1rem);
-}
-
-.icon-l {
-  --material-symbols-font-size: var(--lumo-icon-size-l);
-    height: calc(var(--lumo-icon-size-l) * 1rem);
-    width: calc(var(--lumo-icon-size-l) * 1rem);
-}
-
-vaadin-side-nav-item:not([current]) .material-symbols {
-  color: var(--material-symbols-color, var(--lumo-secondary-text-color));
-}
-
-@media (any-hover: hover) {
-  vaadin-side-nav-item::part(link):hover {
-    --material-symbols-color: var(--lumo-header-text-color);
+  @media (any-hover: hover) {
+    &::part(link):hover {
+      --material-symbols-color: var(--lumo-header-text-color);
+    }
   }
 }

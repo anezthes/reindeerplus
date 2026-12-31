@@ -2,20 +2,21 @@ package com.example.components;
 
 import com.example.util.Font;
 import com.example.util.HeadingLevel;
+import com.example.util.UtilityClass;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.theme.lumo.LumoUtility.*;
 
+/**
+ * A key figure with a heading, and optional prefix, details and suffix.
+ */
 public class Highlight extends Layout {
 
-    // Components
     private Layout prefix;
     private Component value;
     private Layout details;
     private Layout column;
     private Layout suffix;
-    // Style
-    private Font.Size valueFontSize;
     private Component heading;
 
     /**
@@ -72,6 +73,7 @@ public class Highlight extends Layout {
 
     private void initHeading(String heading) {
         setHeading(heading, HeadingLevel.H3);
+        this.heading.addClassNames(FontSize.SMALL, FontWeight.NORMAL, LineHeight.MEDIUM, TextColor.SECONDARY);
     }
 
     private void initValue(String value) {
@@ -103,15 +105,14 @@ public class Highlight extends Layout {
      * Adds the given components as the prefix for this highlight.
      */
     public void setPrefix(Component... components) {
-        set(this.prefix, components);
+        this.prefix.setContent(components);
     }
 
     /**
      * Sets the heading text & level.
      */
     public void setHeading(String title, HeadingLevel level) {
-        Component heading = level.getComponent(title);
-        heading.addClassNames(FontSize.SMALL, FontWeight.NORMAL, LineHeight.MEDIUM, TextColor.SECONDARY);
+        Component heading = level.create(title, this.heading);
         if (this.heading != null) {
             this.column.replace(this.heading, heading);
         }
@@ -129,34 +130,21 @@ public class Highlight extends Layout {
      * Sets the value font size.
      */
     public void setValueFontSize(Font.Size fontSize) {
-        if (this.valueFontSize != null) {
-            this.value.removeClassName(this.valueFontSize.getClassName());
-        }
-        this.value.addClassNames(fontSize.getClassName());
-        this.valueFontSize = fontSize;
+        UtilityClass.set(this.value, fontSize);
     }
 
     /**
      * Sets the given components as the details for this highlight.
      */
     public void setDetails(Component... components) {
-        set(this.details, components);
+        this.details.setContent(components);
     }
 
     /**
      * Sets the given components as the suffix for this highlight.
      */
     public void setSuffix(Component... components) {
-        set(this.suffix, components);
-    }
-
-    /**
-     * Utility method for setting components in a layout.
-     */
-    private void set(Layout layout, Component... components) {
-        layout.removeAll();
-        layout.add(components);
-        layout.setVisible(layout.getComponentCount() > 0);
+        this.suffix.setContent(components);
     }
 
 }

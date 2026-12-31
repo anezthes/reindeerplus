@@ -1,12 +1,12 @@
 /* Font family */
 
 .font-mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 }
 
 /* Text decoration */
 
-.no-underline:hover {
+.hover\:no-underline:hover {
   text-decoration-line: none;
 }
 

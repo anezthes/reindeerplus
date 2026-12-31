@@ -89,7 +89,7 @@ public class UserDialog extends Popover {
         item.addClassNames(BorderRadius.MEDIUM, LineHeight.XSMALL, Padding.SMALL, "hover:bg-contrast-5");
 
         RouterLink link = new RouterLink(navigationTarget);
-        link.addClassNames(TextColor.BODY, "no-underline");
+        link.addClassNames(TextColor.BODY, "hover:no-underline");
         link.add(item);
 
         return new ListItem(link);

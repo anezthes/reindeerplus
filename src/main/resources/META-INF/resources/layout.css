@@ -10,10 +10,15 @@
   overflow: visible;
 }
 
-/* Responsive design */
+/*
+ * Responsive design
+ *
+ * The flex classes repeat Lumo's on purpose: this stylesheet is loaded after Lumo's, so .contents above would
+ * otherwise override them.
+ */
 
 @media (min-width: 640px) {
-  /* TODO: Workaround until contents is part of the utility classes */
+  /* Display */
   .sm\:flex {
     display: flex;
   }
@@ -32,7 +37,7 @@
 }
 
 @media (min-width: 768px) {
-  /* TODO: Workaround until contents is part of the utility classes */
+  /* Display */
   .md\:flex {
     display: flex;
   }
@@ -51,7 +56,7 @@
 }
 
 @media (min-width: 1024px) {
-  /* TODO: Workaround until contents is part of the utility classes */
+  /* Display */
   .lg\:flex {
     display: flex;
   }
@@ -70,7 +75,7 @@
 }
 
 @media (min-width: 1280px) {
-  /* TODO: Workaround until contents is part of the utility classes */
+  /* Display */
   .xl\:flex {
     display: flex;
   }
@@ -89,7 +94,7 @@
 }
 
 @media (min-width: 1536px) {
-  /* TODO: Workaround until contents is part of the utility classes */
+  /* Display */
   .\32xl\:flex {
     display: flex;
   }

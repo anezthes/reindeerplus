@@ -1,14 +1,14 @@
 package com.example.views.templates;
 
-import com.example.components.Badge;
 import com.example.components.Layout;
 import com.example.components.MaterialSymbol;
 import com.example.components.field.PriceRangeField;
 import com.example.components.list.List;
 import com.example.components.list.ProductListItem;
 import com.example.theme.RadioButtonTheme;
-import com.example.util.BadgeVariant;
 import com.example.views.MainLayout;
+import com.vaadin.flow.component.badge.Badge;
+import com.vaadin.flow.component.badge.BadgeVariant;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Text;
 import com.vaadin.flow.component.Unit;
@@ -69,10 +69,8 @@ public class ProductListView extends Main {
         rating.addThemeVariants(CheckboxGroupVariant.LUMO_VERTICAL);
         rating.setItems("1 star", "2 stars", "3 stars", "4 stars", "5 stars");
         rating.setRenderer(new ComponentRenderer<>(item -> {
-            String count = Integer.toString(this.random.nextInt(100));
-
-            Badge badge = new Badge(count);
-            badge.addThemeVariants(BadgeVariant.CONTRAST, BadgeVariant.SMALL, BadgeVariant.PILL);
+            int count = this.random.nextInt(100);
+            Badge badge = createCountBadge(count);
 
             int stars = Integer.parseInt(item.split(" ")[0]);
 
@@ -103,10 +101,15 @@ public class ProductListView extends Main {
         return this.sidebar;
     }
 
+    private Badge createCountBadge(int count) {
+        Badge badge = new Badge(Integer.toString(count));
+        badge.addThemeVariants(BadgeVariant.CONTRAST, BadgeVariant.SMALL);
+        return badge;
+    }
+
     private void setRenderer(CheckboxGroup<String> checkboxGroup) {
         checkboxGroup.setRenderer(new ComponentRenderer<>(item -> {
-            Badge badge = new Badge(Integer.toString(this.random.nextInt(100)));
-            badge.addThemeVariants(BadgeVariant.CONTRAST, BadgeVariant.SMALL, BadgeVariant.PILL);
+            Badge badge = createCountBadge(this.random.nextInt(100));
 
             Span span = new Span(new Text(item), badge);
             span.addClassNames(AlignItems.CENTER, Display.FLEX, Gap.SMALL);

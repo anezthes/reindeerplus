@@ -1,7 +1,6 @@
 package com.example.components;
 
 import com.example.util.Breakpoint;
-import com.example.util.FlexRowBreakpoint;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Text;
 import com.vaadin.flow.component.Unit;
@@ -13,13 +12,14 @@ import com.vaadin.flow.theme.lumo.LumoUtility.TextColor;
 
 /**
  * A responsive key-value pair component using HTML description list semantics.
+ * Meant to be placed in a {@link KeyValuePairs} container, which provides the description list itself.
  */
 public class KeyValuePair extends Layout {
 
-    private DescriptionList.Term key;
-    private DescriptionList.Description value;
-    private FlexRowBreakpoint breakpoint;
-    private KeyPosition keyPosition;
+    private final DescriptionList.Term key;
+    private final DescriptionList.Description value;
+    private Breakpoint breakpoint = Breakpoint.MEDIUM;
+    private KeyPosition keyPosition = KeyPosition.SIDE;
 
     /**
      * Creates a key-value pair with text content.
@@ -39,45 +39,30 @@ public class KeyValuePair extends Layout {
      * Creates a key-value pair with key and value components.
      */
     public KeyValuePair(Component key, Component value) {
-        initStyles();
-        initKey(key);
-        initValue(value);
+        addClassNames(Padding.Horizontal.MEDIUM, Padding.Vertical.SMALL);
+        setAlignItems(AlignItems.BASELINE);
+        setColumnGap(Gap.MEDIUM);
+        setPosition(Position.RELATIVE);
+
+        this.key = new DescriptionList.Term(key);
+        this.key.addClassNames(TextColor.SECONDARY);
+
+        this.value = new DescriptionList.Description(value);
+        this.value.addClassName(Margin.Start.NONE);
 
         add(this.key, this.value);
 
-        // Default position and width
-        setKeyPosition(KeyPosition.SIDE);
         setKeyWidth(25, Unit.PERCENTAGE);
-    }
-
-    private void initStyles() {
-        addClassNames(Padding.Horizontal.MEDIUM, Padding.Vertical.SMALL);
-        setAlignItems(AlignItems.BASELINE);
-        setBreakpoint(Breakpoint.MEDIUM);
-        setColumnGap(Gap.MEDIUM);
-        setPosition(Position.RELATIVE);
-    }
-
-    private void initKey(Component key) {
-        this.key = new DescriptionList.Term(key);
-        this.key.addClassNames(TextColor.SECONDARY);
-    }
-
-    private void initValue(Component value) {
-        this.value = new DescriptionList.Description(value);
-        this.value.addClassName(Margin.Start.NONE);
+        updateFlexDirection();
     }
 
     /**
-     * Determines when the key is positioned on top.
-     * Only works with KeyPosition.SIDE. Otherwise, the key is always on top.
+     * Sets the breakpoint below which the key is positioned on top.
+     * Only applies to {@link KeyPosition#SIDE}; otherwise the key is always on top.
      */
     public void setBreakpoint(Breakpoint breakpoint) {
-        if (this.breakpoint != null) {
-            removeClassNames(this.breakpoint.getClassName());
-        }
-        this.breakpoint = breakpoint != null ? breakpoint.getFlexRowBreakpoint() : null;
-        updateClassNames();
+        this.breakpoint = breakpoint;
+        updateFlexDirection();
     }
 
     /**
@@ -92,7 +77,7 @@ public class KeyValuePair extends Layout {
      */
     public void setKeyPosition(KeyPosition keyPosition) {
         this.keyPosition = keyPosition;
-        updateClassNames();
+        updateFlexDirection();
     }
 
     /**
@@ -100,7 +85,7 @@ public class KeyValuePair extends Layout {
      */
     public void setKeyWidth(float width, Unit unit) {
         this.key.setMinWidth(width, unit);
-        this.key.removeClassNames(Flex.GROW);
+        this.key.removeClassName(Flex.GROW);
     }
 
     /**
@@ -108,7 +93,7 @@ public class KeyValuePair extends Layout {
      */
     public void setKeyWidthFull() {
         this.key.setMinWidth(null);
-        this.key.addClassNames(Flex.GROW);
+        this.key.addClassName(Flex.GROW);
     }
 
     /**
@@ -118,26 +103,16 @@ public class KeyValuePair extends Layout {
         removeClassName(Padding.Horizontal.MEDIUM);
     }
 
-    /**
-     * Updates flex direction classes based on key position and breakpoint.
-     */
-    private void updateClassNames() {
-        if (this.keyPosition != null) {
-            if (this.keyPosition.equals(KeyPosition.SIDE)) {
-                // If there's a breakpoint, we set the flex direction to column
-                // because our responsive styles are mobile-first.
-                if (this.breakpoint != null) {
-                    setFlexDirection(FlexDirection.COLUMN);
-                    addClassNames(this.breakpoint.getClassName());
-                } else {
-                    setFlexDirection(FlexDirection.ROW);
-                }
-            } else {
-                setFlexDirection(FlexDirection.COLUMN);
-                if (this.breakpoint != null) {
-                    removeClassNames(this.breakpoint.getClassName());
-                }
-            }
+    private void updateFlexDirection() {
+        removeResponsiveFlexDirection();
+        if (this.keyPosition == KeyPosition.TOP) {
+            setFlexDirection(FlexDirection.COLUMN);
+        } else if (this.breakpoint == null) {
+            setFlexDirection(FlexDirection.ROW);
+        } else {
+            // The responsive styles are mobile-first: stack by default, side by side from the breakpoint up
+            setFlexDirection(FlexDirection.COLUMN);
+            setFlexDirection(this.breakpoint, FlexDirection.ROW);
         }
     }
 

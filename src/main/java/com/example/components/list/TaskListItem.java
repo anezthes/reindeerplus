@@ -1,25 +1,20 @@
 package com.example.components.list;
 
-import com.example.components.Badge;
 import com.example.components.Layout;
 import com.example.components.Span;
-import com.example.util.BadgeVariant;
-import com.vaadin.flow.component.html.Paragraph;
+import com.vaadin.flow.component.badge.Badge;
+import com.vaadin.flow.component.badge.BadgeVariant;
 import com.vaadin.flow.theme.lumo.LumoUtility.FontWeight;
-import com.vaadin.flow.theme.lumo.LumoUtility.Margin;
 
 public class TaskListItem extends ThreeLineListItem {
 
     public TaskListItem(String name, String status, String content, String date) {
         setGap(Layout.Gap.SMALL);
 
-        Paragraph paragraph = new Paragraph(content);
-        paragraph.addClassNames(Margin.Vertical.NONE);
+        Badge badge = new Badge(status);
+        badge.addThemeVariants(BadgeVariant.SMALL);
 
-        setPrimary(
-                new Span(name, FontWeight.SEMIBOLD),
-                new Badge(status, BadgeVariant.PILL, BadgeVariant.SMALL)
-        );
+        setPrimary(new Span(name, FontWeight.SEMIBOLD), badge);
         setSecondary(date);
         setContent(content);
         setLineClamp(Layout.LineClamp.LINE_CLAMP_2);

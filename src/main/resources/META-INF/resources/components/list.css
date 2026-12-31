@@ -1,10 +1,16 @@
-li.timeline::before {
+/* Theme: timeline */
+
+li[theme~='timeline'] {
+  /* Connector line */
+  &::before {
     border-inline-start: 1px solid var(--lumo-utility-border-color, var(--lumo-contrast-30pct));
-    content: "";
+    content: '';
     inset: 0 auto 0 calc(var(--lumo-space-m) + (var(--lumo-size-m) / 2));
     position: absolute;
-}
+  }
 
-li.timeline > * {
+  /* Keep the content above the connector line */
+  > * {
     z-index: 0;
+  }
 }

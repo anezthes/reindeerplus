@@ -2,11 +2,11 @@ package com.example.views.templates;
 
 import com.example.components.Layout;
 import com.example.components.MaterialSymbol;
-import com.example.components.nav.Breadcrumb;
-import com.example.components.nav.BreadcrumbItem;
 import com.example.theme.RadioButtonTheme;
 import com.example.views.HomeView;
 import com.example.views.MainLayout;
+import com.vaadin.flow.component.breadcrumbs.Breadcrumbs;
+import com.vaadin.flow.component.breadcrumbs.BreadcrumbsItem;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Unit;
 import com.vaadin.flow.component.button.Button;
@@ -96,12 +96,14 @@ public class ProductDetailsView extends Main {
     }
 
     public Component createInformation() {
-        Breadcrumb breadcrumb = new Breadcrumb(
-                new BreadcrumbItem("Home", HomeView.class),
-                new BreadcrumbItem("Products", ProductListView.class),
-                new BreadcrumbItem("Xyloflux", ProductDetailsView.class)
+        Breadcrumbs breadcrumbs = new Breadcrumbs(Breadcrumbs.Mode.MANUAL);
+        breadcrumbs.setAriaLabel("Breadcrumbs");
+        breadcrumbs.add(
+                new BreadcrumbsItem("Home", HomeView.class),
+                new BreadcrumbsItem("Products", ProductListView.class),
+                new BreadcrumbsItem("Xyloflux")
         );
-        breadcrumb.addClassNames(Margin.Bottom.XSMALL);
+        breadcrumbs.addClassNames(Margin.Bottom.XSMALL);
 
         Span stars = new Span("4.5 stars");
         stars.addClassNames(FontSize.SMALL, Margin.Start.XSMALL);
@@ -196,7 +198,7 @@ public class ProductDetailsView extends Main {
         details.addClassNames(Border.BOTTOM, Margin.Bottom.MEDIUM, Margin.Top.LARGE);
         details.setFlexDirection(Layout.FlexDirection.COLUMN);
 
-        Layout layout = new Layout(breadcrumb, title, price, reviewLayout, description, color, intensity, effects,
+        Layout layout = new Layout(breadcrumbs, title, price, reviewLayout, description, color, intensity, effects,
                 details, quantityLayout);
         layout.addClassNames(BoxSizing.BORDER, MaxWidth.SCREEN_SMALL, Padding.LARGE);
         layout.setBoxSizing(Layout.BoxSizing.BORDER);

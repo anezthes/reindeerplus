@@ -1,11 +1,12 @@
 package com.example.components;
 
-import com.example.components.nav.Breadcrumb;
-import com.example.components.nav.BreadcrumbItem;
 import com.example.util.Font;
 import com.example.util.HeadingLevel;
+import com.example.util.UtilityClass;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.HasTheme;
+import com.vaadin.flow.component.breadcrumbs.Breadcrumbs;
+import com.vaadin.flow.component.breadcrumbs.BreadcrumbsItem;
 import com.vaadin.flow.component.tabs.Tab;
 import com.vaadin.flow.component.tabs.Tabs;
 import com.vaadin.flow.theme.lumo.LumoUtility.Background;
@@ -14,21 +15,18 @@ import com.vaadin.flow.theme.lumo.LumoUtility.Padding;
 import com.vaadin.flow.theme.lumo.LumoUtility.Width;
 
 /**
- * A header component for page and section titles with support for prefix, breadcrumb navigation, details, actions, and tabs.
+ * A header component for page and section titles with support for prefix, breadcrumbs, details, actions, and tabs.
  */
 public class Header extends Layout implements HasTheme {
 
-    // Components
     protected Layout row;
     protected Layout actions;
     protected Component heading;
     private Layout prefix;
     private Layout column;
-    private Breadcrumb breadcrumb;
+    private Breadcrumbs breadcrumbs;
     private Layout details;
     private Tabs tabs;
-    // Style
-    private Font.Size headingFontSize;
 
     /**
      * Creates a header with a title using H2 as the default heading level.
@@ -43,7 +41,7 @@ public class Header extends Layout implements HasTheme {
     public Header(String title, HeadingLevel level) {
         initStyles();
         initPrefix();
-        initBreadcrumb();
+        initBreadcrumbs();
         initHeading(title, level);
         initDetails();
         initColumnLayout();
@@ -65,9 +63,10 @@ public class Header extends Layout implements HasTheme {
         this.prefix.setVisible(false);
     }
 
-    private void initBreadcrumb() {
-        this.breadcrumb = new Breadcrumb();
-        this.breadcrumb.setVisible(false);
+    private void initBreadcrumbs() {
+        this.breadcrumbs = new Breadcrumbs(Breadcrumbs.Mode.MANUAL);
+        this.breadcrumbs.setAriaLabel("Breadcrumbs");
+        this.breadcrumbs.setVisible(false);
     }
 
     private void initDetails() {
@@ -83,7 +82,7 @@ public class Header extends Layout implements HasTheme {
     }
 
     private void initColumnLayout() {
-        this.column = new Layout(this.breadcrumb, this.heading, this.details);
+        this.column = new Layout(this.breadcrumbs, this.heading, this.details);
         this.column.setFlexDirection(FlexDirection.COLUMN);
         this.column.setFlexGrow();
         this.column.setGap(Gap.SMALL);
@@ -112,29 +111,23 @@ public class Header extends Layout implements HasTheme {
      * Sets the prefix components displayed before the heading.
      */
     public void setPrefix(Component... components) {
-        set(this.prefix, components);
+        this.prefix.setContent(components);
     }
 
     /**
-     * Sets the breadcrumb navigation items.
+     * Sets the breadcrumb trail displayed above the heading. The last item represents the current page.
      */
-    public void setBreadcrumb(BreadcrumbItem... items) {
-        this.breadcrumb.removeAll();
-        if (items != null) {
-            for (BreadcrumbItem item : items) {
-                if (item != null) {
-                    this.breadcrumb.add(item);
-                }
-            }
-        }
-        this.breadcrumb.setVisible(this.breadcrumb.getComponentCount() > 0);
+    public void setBreadcrumbs(BreadcrumbsItem... items) {
+        this.breadcrumbs.removeAll();
+        this.breadcrumbs.add(items);
+        this.breadcrumbs.setVisible(items.length > 0);
     }
 
     /**
-     * Sets the heading text and semantic level.
+     * Sets the heading text and semantic level. The heading keeps its font size and id.
      */
     public void setHeading(String title, HeadingLevel level) {
-        Component heading = level.getComponent(title);
+        Component heading = level.create(title, this.heading);
         if (this.heading != null) {
             this.column.replace(this.heading, heading);
         }
@@ -152,11 +145,7 @@ public class Header extends Layout implements HasTheme {
      * Sets the visual font size of the heading.
      */
     public void setHeadingFontSize(Font.Size fontSize) {
-        if (this.headingFontSize != null) {
-            this.heading.removeClassName(this.headingFontSize.getClassName());
-        }
-        this.heading.addClassNames(fontSize.getClassName());
-        this.headingFontSize = fontSize;
+        UtilityClass.set(this.heading, fontSize);
     }
 
     /**
@@ -170,14 +159,14 @@ public class Header extends Layout implements HasTheme {
      * Sets the detail components displayed below the heading.
      */
     public void setDetails(Component... components) {
-        set(this.details, components);
+        this.details.setContent(components);
     }
 
     /**
      * Sets the action components displayed on the right side.
      */
     public void setActions(Component... components) {
-        set(this.actions, components);
+        this.actions.setContent(components);
     }
 
     /**
@@ -188,7 +177,7 @@ public class Header extends Layout implements HasTheme {
     }
 
     /**
-     * Returns the column layout containing the breadcrumb, heading, and details.
+     * Returns the column layout containing the breadcrumbs, heading, and details.
      */
     public Layout getColumnLayout() {
         return this.column;
@@ -203,28 +192,13 @@ public class Header extends Layout implements HasTheme {
 
     /**
      * Sets the navigation tabs displayed below the header.
+     * The header's bottom border is dropped while there are tabs, since they bring their own.
      */
     public void setTabs(Tab... tabs) {
         this.tabs.removeAll();
-        if (tabs != null) {
-            for (Tab tab : tabs) {
-                if (tab != null) {
-                    this.tabs.add(tab);
-                }
-            }
-        }
-        boolean empty = this.tabs.getTabCount() == 0;
+        this.tabs.add(tabs);
+        boolean empty = tabs.length == 0;
         this.tabs.setVisible(!empty);
-        if (empty) addClassNames(Border.BOTTOM);
-        else removeClassNames(Border.BOTTOM);
-    }
-
-    /**
-     * Utility method for setting components in a layout.
-     */
-    private void set(Layout layout, Component... components) {
-        layout.removeAll();
-        layout.add(components);
-        layout.setVisible(layout.getComponentCount() > 0);
+        setClassName(Border.BOTTOM, empty);
     }
 }

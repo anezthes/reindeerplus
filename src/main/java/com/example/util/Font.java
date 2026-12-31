@@ -4,7 +4,7 @@ import com.vaadin.flow.theme.lumo.LumoUtility;
 
 public class Font {
 
-    public enum Size {
+    public enum Size implements UtilityClass {
         XXSMALL(LumoUtility.FontSize.XXSMALL),
         XSMALL(LumoUtility.FontSize.XSMALL),
         SMALL(LumoUtility.FontSize.SMALL),
@@ -20,12 +20,13 @@ public class Font {
             this.className = className;
         }
 
-        public String getClassName() {
+        @Override
+    public String getClassName() {
             return this.className;
         }
     }
 
-    public enum Weight {
+    public enum Weight implements UtilityClass {
         THIN(LumoUtility.FontWeight.THIN),
         EXTRALIGHT(LumoUtility.FontWeight.EXTRALIGHT),
         LIGHT(LumoUtility.FontWeight.LIGHT),
@@ -42,7 +43,8 @@ public class Font {
             this.className = className;
         }
 
-        public String getClassName() {
+        @Override
+    public String getClassName() {
             return this.className;
         }
     }
