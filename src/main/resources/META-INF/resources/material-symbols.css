@@ -1,0 +1,51 @@
+@font-face {
+  font-family: 'Material Symbols';
+  font-style: normal;
+  font-weight: 400;
+  src: url('fonts/MaterialSymbols.ttf') format('truetype');
+}
+
+.material-symbols {
+  font-family: 'Material Symbols';
+  font-size: var(--material-symbols-font-size, var(--lumo-icon-size-m));
+  font-style: normal;
+  font-weight: normal;
+  letter-spacing: normal;
+  line-height: 1;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+}
+
+.material-symbols:is([slot='prefix'], [slot='suffix']) {
+  display: inline-flex;
+  vertical-align: bottom;
+}
+
+.icon-s {
+  --material-symbols-font-size: var(--lumo-icon-size-s);
+    height: calc(var(--lumo-icon-size-s) * 1rem);
+    width: calc(var(--lumo-icon-size-s) * 1rem);
+}
+
+.icon-m {
+  --material-symbols-font-size: var(--lumo-icon-size-m);
+    height: calc(var(--lumo-icon-size-m) * 1rem);
+    width: calc(var(--lumo-icon-size-m) * 1rem);
+}
+
+.icon-l {
+  --material-symbols-font-size: var(--lumo-icon-size-l);
+    height: calc(var(--lumo-icon-size-l) * 1rem);
+    width: calc(var(--lumo-icon-size-l) * 1rem);
+}
+
+vaadin-side-nav-item:not([current]) .material-symbols {
+  color: var(--material-symbols-color, var(--lumo-secondary-text-color));
+}
+
+@media (any-hover: hover) {
+  vaadin-side-nav-item::part(link):hover {
+    --material-symbols-color: var(--lumo-header-text-color);
+  }
+}

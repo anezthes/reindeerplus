@@ -1,0 +1,13 @@
+vaadin-upload[theme~="alt"]::part(primary-buttons) {
+    align-items: baseline;
+    gap: var(--lumo-space-xs);
+    justify-content: center;
+}
+
+vaadin-upload[theme~="alt"]::part(drop-label) {
+    padding: 0;
+}
+
+vaadin-upload[theme~="alt"] vaadin-upload-file-list li {
+    border-top: 1px solid var(--lumo-contrast-10pct);
+}
