@@ -160,7 +160,7 @@ public class ProfileView extends Main {
         list.addClassNames(Margin.Vertical.XLARGE, Padding.Horizontal.LARGE);
 
         Nav nav = new Nav(list);
-        nav.addClassNames(Display.HIDDEN, Display.Breakpoint.Small.FLEX, FontSize.SMALL, Position.STICKY, "top-0");
+        nav.addClassNames(Display.HIDDEN, Display.Breakpoint.Small.FLEX, FontSize.SMALL, Position.STICKY, Position.Top.NONE);
         return nav;
     }
 }

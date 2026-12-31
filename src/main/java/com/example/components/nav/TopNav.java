@@ -1,6 +1,7 @@
 package com.example.components.nav;
 
 import com.example.theme.SideNavTheme;
+import com.example.util.Utility;
 import com.vaadin.flow.component.HasTheme;
 import com.vaadin.flow.component.sidenav.SideNav;
 import com.vaadin.flow.theme.lumo.LumoUtility;
@@ -28,7 +29,7 @@ public class TopNav extends SideNav implements HasTheme {
     private void initStyles() {
         addThemeName(SideNavTheme.TOP);
 
-        addClassNames(LumoUtility.Border.NONE, LumoUtility.Margin.NONE, "overflow-visible", LumoUtility.Padding.NONE, LumoUtility.Position.RELATIVE);
+        addClassNames(LumoUtility.Border.NONE, LumoUtility.Margin.NONE, Utility.Overflow.VISIBLE, LumoUtility.Padding.NONE, LumoUtility.Position.RELATIVE);
         getElement().setAttribute("popover", "manual");
     }
 

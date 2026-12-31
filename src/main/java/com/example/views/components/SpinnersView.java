@@ -3,6 +3,7 @@ package com.example.views.components;
 import com.example.components.Layout;
 import com.example.components.MaterialSymbol;
 import com.example.components.Span;
+import com.example.util.Utility;
 import com.example.views.MainLayout;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.HasEnabled;
@@ -104,7 +105,7 @@ public class SpinnersView extends ComponentView {
     }
 
     private Component createSpinner() {
-        return MaterialSymbol.PROGRESS_ACTIVITY.create("animate-spin");
+        return MaterialSymbol.PROGRESS_ACTIVITY.create(Utility.Animate.SPIN);
     }
 
     /**

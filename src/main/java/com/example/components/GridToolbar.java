@@ -1,27 +1,28 @@
 package com.example.components;
 
+import com.example.util.Utility;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.theme.lumo.LumoUtility;
 import com.vaadin.flow.theme.lumo.LumoUtility.Accessibility;
 import com.vaadin.flow.theme.lumo.LumoUtility.AlignContent;
+import com.vaadin.flow.theme.lumo.LumoUtility.Background;
 import com.vaadin.flow.theme.lumo.LumoUtility.FontWeight;
 import com.vaadin.flow.theme.lumo.LumoUtility.Margin;
 import com.vaadin.flow.theme.lumo.LumoUtility.Padding;
+import com.vaadin.flow.theme.lumo.LumoUtility.Transition;
 import com.vaadin.flow.theme.lumo.LumoUtility.Whitespace;
 
 /**
  * A toolbar for a grid, for example its search field and filters. While rows are selected, a second toolbar with
- * the number of selected rows and the actions for them is laid over it.
+ * the number of selected rows and the actions for them fades in over it.
  * <p>
  * Only one of the two is interactive at a time. The other one is inert, which keeps it out of the tab order, away
  * from assistive technology and unresponsive to clicks.
  */
 public class GridToolbar extends Layout {
-
-    public static final String GRID_TOOLBAR = "grid-toolbar";
-    public static final String GRID_TOOLBAR_SELECTION = "grid-toolbar-selection";
 
     private final Layout content;
     private final Layout selection;
@@ -33,7 +34,6 @@ public class GridToolbar extends Layout {
      * Creates a toolbar for the given grid with the components to show while no rows are selected.
      */
     public GridToolbar(Grid<?> grid, Component... components) {
-        addClassNames(GRID_TOOLBAR);
         setPosition(Position.RELATIVE);
 
         this.content = new Layout(components);
@@ -54,15 +54,21 @@ public class GridToolbar extends Layout {
         this.selectionActions.addClassNames(Margin.Start.AUTO);
         this.selectionActions.setGap(Gap.SMALL);
 
-        // Styled in components/grid-toolbar.css
-        this.selection = new Layout(clear, this.selectionCount, this.selectionActions);
-        this.selection.addClassNames(AlignContent.CENTER, GRID_TOOLBAR_SELECTION, Padding.End.MEDIUM,
-                Padding.Start.SMALL);
+        Layout tint = new Layout(clear, this.selectionCount, this.selectionActions);
+        tint.addClassNames(AlignContent.CENTER, Background.PRIMARY_10, Padding.End.MEDIUM, Padding.Start.SMALL);
+        tint.setAlignItems(AlignItems.CENTER);
+        tint.setFlexGrow();
+        tint.setFlexWrap(FlexWrap.WRAP);
+        tint.setGap(Gap.SMALL);
+
+        // Covers the default toolbar. The base color keeps that toolbar from showing through the tint.
+        this.selection = new Layout(tint);
+        this.selection.addClassNames(Background.BASE, LumoUtility.Position.Bottom.NONE,
+                LumoUtility.Position.End.NONE, LumoUtility.Position.Start.NONE, LumoUtility.Position.Top.NONE,
+                Transition.OPACITY);
         this.selection.getElement().setAttribute("aria-label", "Selected rows");
         this.selection.getElement().setAttribute("role", "group");
-        this.selection.setAlignItems(AlignItems.CENTER);
-        this.selection.setFlexWrap(FlexWrap.WRAP);
-        this.selection.setGap(Gap.SMALL);
+        this.selection.setPosition(Position.ABSOLUTE);
 
         // Announces the selection, as the change of toolbar is visual only
         this.status = new Span("", Accessibility.SCREEN_READER_ONLY);
@@ -86,6 +92,7 @@ public class GridToolbar extends Layout {
         boolean hasSelection = selectedRows > 0;
         setInert(this.content, hasSelection);
         setInert(this.selection, !hasSelection);
+        this.selection.setClassName(Utility.Opacity.NONE, !hasSelection);
 
         if (hasSelection) {
             String text = selectedRows + " selected";

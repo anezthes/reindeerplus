@@ -4,6 +4,7 @@ import com.example.components.*;
 import com.example.components.Span;
 import com.example.theme.RadioButtonTheme;
 import com.example.util.Breakpoint;
+import com.example.util.Utility;
 import com.example.views.MainLayout;
 import com.vaadin.flow.component.badge.Badge;
 import com.vaadin.flow.component.badge.BadgeVariant;
@@ -22,6 +23,9 @@ import com.vaadin.flow.router.Route;
 import com.vaadin.flow.router.RouterLink;
 import com.vaadin.flow.theme.lumo.LumoUtility.*;
 
+import com.vaadin.flow.theme.lumo.LumoUtility.Flex;
+import com.vaadin.flow.theme.lumo.LumoUtility.Padding;
+import com.vaadin.flow.theme.lumo.LumoUtility.Position;
 import java.time.LocalDate;
 import java.util.stream.Stream;
 
@@ -106,7 +110,7 @@ public class HotelsView extends Main {
         priceRange.setGap(Layout.Gap.PIXEL);
 
         Layout ranges = new Layout(dateRange, priceRange);
-        ranges.addClassNames(MinWidth.NONE, "lg:flex-grow-0");
+        ranges.addClassNames(MinWidth.NONE, Breakpoint.LARGE.prefix(Flex.GROW_NONE));
         ranges.setGap(Layout.Gap.MEDIUM);
         ranges.setFlexDirection(Layout.FlexDirection.COLUMN);
         ranges.setFlexDirection(Breakpoint.SMALL, Layout.FlexDirection.ROW);
@@ -190,13 +194,13 @@ public class HotelsView extends Main {
 
         Button button = new Button(MaterialSymbol.FAVORITE.create());
         button.addClassNames(Background.BASE, BorderRadius.FULL, Margin.NONE, Padding.NONE, Position.ABSOLUTE,
-                Position.End.SMALL, Position.Top.LARGE, "md:top-s");
+                Position.End.SMALL, Position.Top.LARGE, Breakpoint.MEDIUM.prefix(Position.Top.SMALL));
         button.addThemeVariants(ButtonVariant.LUMO_ERROR);
         button.setAriaLabel("Favourite");
         button.setTooltipText("Favourite");
 
         Layout image = new Layout(img, button);
-        image.addClassNames("contents");
+        image.addClassNames(Utility.Display.CONTENTS);
         image.setDisplay(Breakpoint.SMALL, Layout.Display.FLEX);
         image.setJustifyContent(Layout.JustifyContent.CENTER);
         image.setOverflow(Layout.Overflow.HIDDEN);
@@ -286,12 +290,13 @@ public class HotelsView extends Main {
 
     private ListItem createPaginationPreviousLink() {
         Span label = new Span("Previous");
-        label.addClassNames(Accessibility.SCREEN_READER_ONLY, "lg:not-sr-only");
+        label.addClassNames(Accessibility.SCREEN_READER_ONLY,
+                Breakpoint.LARGE.prefix(Utility.Accessibility.NOT_SCREEN_READER_ONLY));
 
         RouterLink link = new RouterLink(this.getClass());
         link.addClassNames(AlignItems.CENTER, Background.CONTRAST_5, BorderRadius.MEDIUM, Display.FLEX, FontSize.SMALL,
-                FontWeight.MEDIUM, Gap.SMALL, Height.MEDIUM, Padding.Horizontal.SMALL, "lg:pe-m", TextColor.BODY,
-                "hover:no-underline");
+                FontWeight.MEDIUM, Gap.SMALL, Height.MEDIUM, Padding.Horizontal.SMALL, Breakpoint.LARGE.prefix(Padding.End.MEDIUM), TextColor.BODY,
+                Utility.TextDecoration.Hover.NONE);
         link.add(MaterialSymbol.NAVIGATE_BEFORE.create(IconSize.SMALL), label);
 
         ListItem item = new ListItem(link);
@@ -330,12 +335,13 @@ public class HotelsView extends Main {
 
     private ListItem createPaginationNextLink() {
         Span label = new Span("Next");
-        label.addClassNames(Accessibility.SCREEN_READER_ONLY, "lg:not-sr-only");
+        label.addClassNames(Accessibility.SCREEN_READER_ONLY,
+                Breakpoint.LARGE.prefix(Utility.Accessibility.NOT_SCREEN_READER_ONLY));
 
         RouterLink link = new RouterLink(this.getClass());
         link.addClassNames(AlignItems.CENTER, Background.CONTRAST_5, BorderRadius.MEDIUM, Display.FLEX, FontSize.SMALL,
-                FontWeight.MEDIUM, Gap.SMALL, Height.MEDIUM, Padding.Horizontal.SMALL, "lg:ps-m", TextColor.BODY,
-                "hover:no-underline");
+                FontWeight.MEDIUM, Gap.SMALL, Height.MEDIUM, Padding.Horizontal.SMALL, Breakpoint.LARGE.prefix(Padding.Start.MEDIUM), TextColor.BODY,
+                Utility.TextDecoration.Hover.NONE);
         link.add(label, MaterialSymbol.NAVIGATE_NEXT.create(IconSize.SMALL));
 
         ListItem item = new ListItem(link);
