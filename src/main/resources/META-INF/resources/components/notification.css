@@ -1,3 +1,5 @@
+/* Theme: no padding */
+
 vaadin-notification-card[theme~='no-padding']::part(content) {
-    padding: 0;
+  padding: 0;
 }

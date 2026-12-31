@@ -1,6 +1,7 @@
 package com.example.components;
 
 import com.example.util.Color;
+import com.example.util.UtilityClass;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Text;
 import com.vaadin.flow.component.avatar.Avatar;
@@ -15,15 +16,17 @@ import com.vaadin.flow.theme.lumo.LumoUtility.*;
  */
 public class Tag extends Span {
 
-    private Layout prefix;
-    private Color.Text color;
+    private final Layout prefix;
 
     /**
      * Creates a tag with a custom prefix component, text, and color.
      */
     public Tag(Component prefix, String text, Color.Text color) {
-        initStyles(color);
-        initPrefix();
+        addClassNames(AlignItems.CENTER, Display.FLEX, FontSize.SMALL, Gap.SMALL);
+        setTextColor(color);
+
+        this.prefix = new Layout();
+        setPrefix(prefix);
 
         add(this.prefix, new Text(text));
     }
@@ -60,47 +63,26 @@ public class Tag extends Span {
         return symbol.create(IconSize.SMALL);
     }
 
-    private void initStyles(Color.Text color) {
-        addClassNames(AlignItems.CENTER, Display.FLEX, FontSize.SMALL, Gap.SMALL);
-        setTextColor(color);
-    }
-
-    private void initPrefix() {
-        this.prefix = new Layout();
-        this.prefix.setVisible(false);
-    }
-
     /**
      * Sets the prefix components displayed before the tag text.
      * Icons and avatars are automatically sized appropriately for tags.
      */
     public void setPrefix(Component... components) {
-        this.prefix.removeAll();
-        if (components != null) {
-            for (Component component : components) {
-                if (component != null) {
-                    if (component instanceof Icon) {
-                        component.addClassNames(IconSize.SMALL);
-                    }
-                    if (component instanceof Avatar) {
-                        ((Avatar) component).addThemeVariants(AvatarVariant.LUMO_XSMALL);
-                    }
-                    this.prefix.add(component);
-                }
+        this.prefix.setContent(components);
+        this.prefix.getChildren().forEach(component -> {
+            if (component instanceof Icon) {
+                component.addClassNames(IconSize.SMALL);
+            } else if (component instanceof Avatar avatar) {
+                avatar.addThemeVariants(AvatarVariant.LUMO_XSMALL);
             }
-        }
-        this.prefix.setVisible(this.prefix.getComponentCount() > 0);
+        });
     }
 
     /**
      * Sets the text color of the tag.
      */
     public void setTextColor(Color.Text color) {
-        if (this.color != null) {
-            removeClassNames(this.color.getClassName());
-        }
-        addClassNames(color.getClassName());
-        this.color = color;
+        UtilityClass.set(this, color);
     }
 
 }

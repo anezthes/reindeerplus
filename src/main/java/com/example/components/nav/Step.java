@@ -111,7 +111,7 @@ public class Step extends ListItem implements AfterNavigationObserver, HasTheme 
 
     private void updateLinkClassNames() {
         this.link.getClassNames().clear();
-        this.link.addClassNames(AlignItems.CENTER, Display.FLEX, Padding.SMALL, "no-underline");
+        this.link.addClassNames(AlignItems.CENTER, Display.FLEX, Padding.SMALL, "hover:no-underline");
 
         if (this.small) {
             this.link.addClassNames(Gap.SMALL);

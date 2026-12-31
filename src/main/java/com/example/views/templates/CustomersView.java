@@ -1,15 +1,15 @@
 package com.example.views.templates;
 
 import com.example.components.*;
-import com.example.components.nav.BreadcrumbItem;
 import com.example.theme.MenuBarItemTheme;
-import com.example.util.BadgeVariant;
 import com.example.util.Breakpoint;
 import com.example.util.Font;
 import com.example.util.HeadingLevel;
 import com.example.views.HomeView;
 import com.example.views.MainLayout;
-import com.example.views.components.BreadcrumbsView;
+import com.vaadin.flow.component.breadcrumbs.BreadcrumbsItem;
+import com.vaadin.flow.component.badge.Badge;
+import com.vaadin.flow.component.badge.BadgeVariant;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Unit;
 import com.vaadin.flow.component.button.Button;
@@ -71,9 +71,9 @@ public class CustomersView extends Main {
         );
 
         // Breadcrumbs
-        header.setBreadcrumb(
-                new BreadcrumbItem("Home", HomeView.class),
-                new BreadcrumbItem("Breadcrumbs", BreadcrumbsView.class)
+        header.setBreadcrumbs(
+                new BreadcrumbsItem("Home", HomeView.class),
+                new BreadcrumbsItem("Customers")
         );
 
         // Details
@@ -179,8 +179,6 @@ public class CustomersView extends Main {
         String status = item.getStatus();
 
         Badge badge = new Badge(status);
-        badge.addThemeVariants(BadgeVariant.PILL);
-
         switch (status) {
             case INACTIVE -> badge.addThemeVariants(BadgeVariant.WARNING);
             case LOST -> badge.addThemeVariants(BadgeVariant.ERROR);

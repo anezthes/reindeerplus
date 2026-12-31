@@ -1,22 +1,24 @@
-/* Theme: gap */
+vaadin-menu-bar {
+  /* Theme: gap */
 
-vaadin-menu-bar[theme~="gap-s"] vaadin-menu-bar-button:not(:nth-last-of-type(2)):not([slot='overflow']) {
+  &[theme~='gap-s'] vaadin-menu-bar-button:not(:nth-last-of-type(2)):not([slot='overflow']) {
     margin-inline-end: calc(var(--lumo-space-s) / 2);
-}
+  }
 
-vaadin-menu-bar[theme~="gap-m"] vaadin-menu-bar-button:not(:nth-last-of-type(2)):not([slot='overflow']) {
+  &[theme~='gap-m'] vaadin-menu-bar-button:not(:nth-last-of-type(2)):not([slot='overflow']) {
     margin-inline-end: calc(var(--lumo-space-m) / 2);
-}
+  }
 
-/* Theme: rounded */
+  /* Theme: rounded */
 
-vaadin-menu-bar[theme~="rounded"] vaadin-menu-bar-button {
+  &[theme~='rounded'] vaadin-menu-bar-button {
     border-radius: var(--lumo-border-radius-m);
+  }
 }
 
 /* Theme: no checkmark */
 
-vaadin-menu-bar-item[theme~="no-checkmark"] {
-    --_lumo-item-selected-icon-display: none;
-    padding-left: var(--_lumo-list-box-item-padding-left);
+vaadin-menu-bar-item[theme~='no-checkmark'] {
+  --_lumo-item-selected-icon-display: none;
+  padding-left: var(--_lumo-list-box-item-padding-left);
 }

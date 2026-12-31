@@ -117,7 +117,7 @@ public class ValidationView extends Main {
                 .asRequired("The email address cannot be empty")
                 .withValidator(new EmailValidator("Enter a valid email address"))
                 .bind(ContactBean::getEmail, ContactBean::setEmail);
-        this.binder.withValidator(contactBean -> contactBean.getCity().equals("Turku"), "The city must be Turku");
+        this.binder.withValidator(contactBean -> "Turku".equals(contactBean.getCity()), "The city must be Turku");
 
         this.binder.setBean(this.bean);
     }

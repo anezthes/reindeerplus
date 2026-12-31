@@ -18,7 +18,7 @@ import com.vaadin.flow.theme.lumo.LumoUtility.TextColor;
 @Route(value = "radio-buttons", layout = MainLayout.class)
 public class RadioButtonsView extends ComponentView {
 
-    public static final String LOREM_IPSUM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod" +
+    public static final String LOREM_IPSUM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod " +
             "tempor.";
 
     public RadioButtonsView() {

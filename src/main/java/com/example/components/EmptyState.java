@@ -7,7 +7,9 @@ import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.theme.lumo.LumoUtility.*;
 
-
+/**
+ * A placeholder for a view or section without content, with a heading, description and call to action.
+ */
 public class EmptyState extends Layout {
 
     private Component icon;
@@ -43,6 +45,7 @@ public class EmptyState extends Layout {
 
     private void initHeading(String title, HeadingLevel level) {
         setHeading(title, level);
+        this.heading.addClassNames(FontSize.LARGE);
     }
 
     private void initDescription(String description) {
@@ -60,8 +63,7 @@ public class EmptyState extends Layout {
      * Sets the heading to the given title and level.
      */
     public void setHeading(String title, HeadingLevel level) {
-        Component heading = level.getComponent(title);
-        heading.addClassNames(FontSize.LARGE);
+        Component heading = level.create(title, this.heading);
         if (this.heading != null) {
             replace(this.heading, heading);
         }

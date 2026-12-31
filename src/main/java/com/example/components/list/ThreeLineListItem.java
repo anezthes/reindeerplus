@@ -1,26 +1,29 @@
 package com.example.components.list;
 
+import com.example.components.HasLayoutStyles;
 import com.example.components.Layout;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Text;
-import com.vaadin.flow.theme.lumo.LumoUtility.*;
+import com.vaadin.flow.theme.lumo.LumoUtility.Background;
+import com.vaadin.flow.theme.lumo.LumoUtility.FontSize;
+import com.vaadin.flow.theme.lumo.LumoUtility.Padding;
+import com.vaadin.flow.theme.lumo.LumoUtility.TextColor;
 
-public class ThreeLineListItem extends com.vaadin.flow.component.html.ListItem {
+/**
+ * A list item with a prefix, primary and secondary content and a suffix on the first row, and longer content below.
+ * Empty slots are hidden.
+ */
+public class ThreeLineListItem extends com.vaadin.flow.component.html.ListItem implements HasLayoutStyles {
 
     private final Layout prefix;
     private final Layout primary;
     private final Layout secondary;
     private final Layout suffix;
     private final Layout content;
-    // Style
-    private Layout.AlignItems alignItems;
-    private Layout.FlexDirection flexDirection;
-    private Layout.ColumnGap colGap;
-    private Layout.RowGap rowGap;
-    private Layout.LineClamp lineClamp;
 
     public ThreeLineListItem() {
-        addClassNames(Background.BASE, Display.FLEX, Padding.Horizontal.MEDIUM, Padding.Vertical.SMALL);
+        addClassNames(Background.BASE, Padding.Horizontal.MEDIUM, Padding.Vertical.SMALL);
+        setDisplay(Layout.Display.FLEX);
         setFlexDirection(Layout.FlexDirection.COLUMN);
 
         this.prefix = new Layout();
@@ -45,7 +48,6 @@ public class ThreeLineListItem extends com.vaadin.flow.component.html.ListItem {
         this.suffix.setGap(Layout.Gap.SMALL);
         this.suffix.setVisible(false);
 
-        // Components
         Layout row = new Layout(this.prefix, column, this.suffix);
         row.setAlignItems(Layout.AlignItems.CENTER);
         row.setColumnGap(Layout.Gap.MEDIUM);
@@ -76,149 +78,57 @@ public class ThreeLineListItem extends com.vaadin.flow.component.html.ListItem {
      * Sets the prefix.
      */
     public void setPrefix(Component... components) {
-        set(this.prefix, components);
-
+        this.prefix.setContent(components);
     }
 
     /**
      * Sets the primary content.
      */
     public void setPrimary(Component... components) {
-        set(this.primary, components);
-    }
-
-    /**
-     * Sets the secondary content.
-     */
-    public void setSecondary(String text) {
-        this.setSecondary(new Text(text));
+        this.primary.setContent(components);
     }
 
     /**
      * Sets the secondary content.
      */
     public void setSecondary(Component... components) {
-        set(this.secondary, components);
+        this.secondary.setContent(components);
+    }
+
+    /**
+     * Sets the secondary content.
+     */
+    public void setSecondary(String text) {
+        setSecondary(new Text(text));
     }
 
     /**
      * Sets the suffix.
      */
     public void setSuffix(Component... components) {
-        set(this.suffix, components);
-    }
-
-    /**
-     * Sets the content.
-     */
-    public void setContent(String text) {
-        this.setContent(new Text(text));
+        this.suffix.setContent(components);
     }
 
     /**
      * Sets the content.
      */
     public void setContent(Component... components) {
-        set(this.content, components);
-    }
-
-    private void set(Layout layout, Component... components) {
-        layout.removeAll();
-        if (components != null) {
-            for (Component component : components) {
-                if (component != null) {
-                    layout.add(component);
-                }
-            }
-        }
-        layout.setVisible(layout.getComponentCount() > 0);
-    }
-
-    public void setAlignItems(Layout.AlignItems alignItems) {
-        if (this.alignItems != null) {
-            removeClassNames(this.alignItems.getClassName());
-        }
-        addClassNames(alignItems.getClassName());
-        this.alignItems = alignItems;
-    }
-
-    public void setFlexDirection(Layout.FlexDirection flexDirection) {
-        if (this.flexDirection != null) {
-            removeClassNames(this.flexDirection.getClassName());
-        }
-        addClassNames(flexDirection.getClassName());
-        this.flexDirection = flexDirection;
-    }
-
-    public void setFlexGrow(Component... components) {
-        for (Component component : components) {
-            component.addClassNames(Flex.GROW);
-        }
+        this.content.setContent(components);
     }
 
     /**
-     * Sets both the column (horizontal) and row (vertical) gap between components.
+     * Sets the content.
      */
-    public void setGap(Layout.Gap gap) {
-        setColumnGap(gap);
-        setRowGap(gap);
+    public void setContent(String text) {
+        setContent(new Text(text));
     }
 
     /**
-     * Sets the column (horizontal) gap between components.
+     * Limits the content to the given number of lines.
      */
-    public void setColumnGap(Layout.Gap gap) {
-        removeColumnGap();
-        this.addClassNames(gap.getColumnGap().getClassName());
-        this.colGap = gap.getColumnGap();
-    }
-
-    /**
-     * Sets the row (vertical) gap between components.
-     */
-    public void setRowGap(Layout.Gap gap) {
-        removeRowGap();
-        this.addClassNames(gap.getRowGap().getClassName());
-        this.rowGap = gap.getRowGap();
-    }
-
-    /**
-     * Removes both the column (horizontal) and row (vertical) gap between components.
-     */
-    public void removeGap() {
-        removeColumnGap();
-        removeRowGap();
-    }
-
-    /**
-     * Removes the column (horizontal) gap between components.
-     */
-    public void removeColumnGap() {
-        if (this.colGap != null) {
-            this.removeClassName(this.colGap.getClassName());
-        }
-        this.colGap = null;
-    }
-
-    /**
-     * Removes the row (vertical) gap between components.
-     */
-    public void removeRowGap() {
-        if (this.rowGap != null) {
-            this.removeClassName(this.rowGap.getClassName());
-        }
-        this.rowGap = null;
-    }
-
-    /**
-     * Sets the line clamp property.
-     */
+    @Override
     public void setLineClamp(Layout.LineClamp lineClamp) {
-        if (this.lineClamp != null) {
-            this.content.removeClassName(this.lineClamp.getClassName());
-        }
-        this.content.addClassNames(lineClamp.getClassName());
-        this.lineClamp = lineClamp;
+        this.content.setLineClamp(lineClamp);
     }
 
 }

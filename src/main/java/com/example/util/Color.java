@@ -3,7 +3,7 @@ package com.example.util;
 import com.vaadin.flow.theme.lumo.LumoUtility;
 
 public class Color {
-    public enum Background {
+    public enum Background implements UtilityClass {
         BASE(LumoUtility.Background.BASE),
         TRANSPARENT(LumoUtility.Background.TRANSPARENT),
         CONTRAST(LumoUtility.Background.CONTRAST),
@@ -33,12 +33,13 @@ public class Color {
             this.className = className;
         }
 
-        public String getClassName() {
+        @Override
+    public String getClassName() {
             return this.className;
         }
     }
 
-    public enum Text {
+    public enum Text implements UtilityClass {
         HEADER(LumoUtility.TextColor.HEADER),
         BODY(LumoUtility.TextColor.BODY),
         SECONDARY(LumoUtility.TextColor.SECONDARY),
@@ -57,7 +58,8 @@ public class Color {
             this.className = className;
         }
 
-        public String getClassName() {
+        @Override
+    public String getClassName() {
             return this.className;
         }
     }

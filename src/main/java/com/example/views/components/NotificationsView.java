@@ -2,6 +2,7 @@ package com.example.views.components;
 
 import com.example.components.Layout;
 import com.example.components.MaterialSymbol;
+import com.example.theme.NotificationTheme;
 import com.example.views.MainLayout;
 import com.vaadin.flow.component.Unit;
 import com.vaadin.flow.component.avatar.Avatar;
@@ -12,7 +13,6 @@ import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.theme.lumo.LumoUtility.*;
-
 
 @PageTitle("Notifications")
 @Route(value = "notifications", layout = MainLayout.class)
@@ -47,7 +47,7 @@ public class NotificationsView extends ComponentView {
         buttons.setGap(Layout.Gap.SMALL);
 
         Notification notification = new Notification(title, buttons);
-        notification.addThemeName("no-padding");
+        notification.addThemeName(NotificationTheme.NO_PADDING);
         notification.setPosition(Notification.Position.TOP_END);
 
         close.addClickListener(e -> notification.close());
@@ -81,7 +81,7 @@ public class NotificationsView extends ComponentView {
         buttons.addClassNames(AlignSelf.START, Padding.SMALL);
 
         Notification notification = new Notification(layout, buttons);
-        notification.addThemeName("no-padding");
+        notification.addThemeName(NotificationTheme.NO_PADDING);
         notification.setPosition(Notification.Position.TOP_END);
 
         close.addClickListener(e -> notification.close());
@@ -125,7 +125,7 @@ public class NotificationsView extends ComponentView {
         buttons.addClassNames(AlignSelf.START, Padding.SMALL);
 
         Notification notification = new Notification(layout, buttons);
-        notification.addThemeName("no-padding");
+        notification.addThemeName(NotificationTheme.NO_PADDING);
         notification.setPosition(Notification.Position.TOP_END);
 
         close.addClickListener(e -> notification.close());
@@ -134,14 +134,14 @@ public class NotificationsView extends ComponentView {
     }
 
     private Notification createNotificationWithStackedActions() {
-        Avatar avatar = new Avatar("Emily Johnson");
+        Avatar avatar = new Avatar("John Smith");
         avatar.setImage("https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80");
 
         Span name = new Span("John Smith");
         name.addClassNames(FontSize.SMALL, FontWeight.SEMIBOLD);
 
         Span message = new Span("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.");
-        message.addClassNames(FontSize.SMALL, "line-clamp-2", TextColor.SECONDARY);
+        message.addClassNames(FontSize.SMALL, Layout.LineClamp.LINE_CLAMP_2.getClassName(), TextColor.SECONDARY);
         message.setMaxWidth(20, Unit.REM);
 
         Layout text = new Layout(name, message);
@@ -154,7 +154,7 @@ public class NotificationsView extends ComponentView {
         layout.setGap(Layout.Gap.SMALL);
 
         Button action1 = new Button("Action 1");
-        action1.addClassNames(Border.BOTTOM, BorderRadius.NONE, Margin.Vertical.NONE);
+        action1.addClassNames(BorderRadius.NONE, Margin.Vertical.NONE);
         action1.addThemeVariants(ButtonVariant.LUMO_SMALL, ButtonVariant.LUMO_TERTIARY);
         action1.setHeight(50, Unit.PERCENTAGE);
 
@@ -164,12 +164,12 @@ public class NotificationsView extends ComponentView {
         action2.setHeight(50, Unit.PERCENTAGE);
 
         Layout actions = new Layout(action1, action2);
-        actions.addClassNames(AlignSelf.STRETCH, Flex.SHRINK_NONE);
+        actions.addClassNames(AlignSelf.STRETCH, Divide.Y, Flex.SHRINK_NONE);
         actions.setFlexDirection(Layout.FlexDirection.COLUMN);
         actions.setWidth(6, Unit.REM);
 
         Notification notification = new Notification(layout, actions);
-        notification.addThemeName("no-padding");
+        notification.addThemeName(NotificationTheme.NO_PADDING);
         notification.setPosition(Notification.Position.TOP_END);
 
         action1.addClickListener(e -> notification.close());

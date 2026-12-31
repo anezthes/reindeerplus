@@ -85,17 +85,19 @@ public class InputGroupsView extends ComponentView {
 
     private Component createInputWithButton(boolean outline) {
         TextField textField = new TextField("Search");
-        textField.addThemeNames(outline ? InputTheme.OUTLINE : "");
+        textField.setThemeName(InputTheme.OUTLINE, outline);
 
         Button button = new Button("Advanced", MaterialSymbol.SEARCH.create());
-        button.addThemeNames(outline ? ButtonTheme.OUTLINE : "");
+        button.setThemeName(ButtonTheme.OUTLINE, outline);
 
         return new InputGroup(textField, button);
     }
 
     private Component createPriceExample(boolean outline) {
         PriceField priceField = new PriceField("Price");
-        priceField.addThemeNames(outline ? InputTheme.OUTLINE : "");
+        if (outline) {
+            priceField.addThemeNames(InputTheme.OUTLINE);
+        }
         return priceField;
     }
 

@@ -1,7 +1,10 @@
 package com.example.theme;
 
-public class ButtonTheme {
+public final class ButtonTheme {
 
     public static final String OUTLINE = "outline";
+
+    private ButtonTheme() {
+    }
 
 }

@@ -1,298 +1,46 @@
 package com.example.components;
 
-import com.example.util.Breakpoint;
+import com.example.util.UtilityClass;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.theme.lumo.LumoUtility;
 
-import java.util.HashMap;
-
 /**
  * A flexible layout component supporting both flexbox and grid layouts.
- * Provides utility methods for responsive layout properties.
+ * <p>
+ * The layout properties are set through {@link HasLayoutStyles}. The enums below wrap the corresponding utility
+ * classes so that a property can only be given a value that makes sense for it.
  */
-public class Layout extends Div {
-
-    private final HashMap<Breakpoint, Display> responsiveDisplay = new HashMap<>();
-    private final HashMap<Breakpoint, FlexDirection> responsiveFlexDirection = new HashMap<>();
-    private final HashMap<Breakpoint, GridColumns> responsiveColumns = new HashMap<>();
-    private final HashMap<Component, ColumnSpan> columnSpans = new HashMap<>();
-    private AlignItems alignItems;
-    private AlignSelf alignSelf;
-    private BoxSizing boxSizing;
-    private Display display;
-    private FlexDirection flexDirection;
-    private FlexWrap flexWrap;
-    private ColumnGap colGap;
-    private RowGap rowGap;
-    private GridColumns gridColumns;
-    private JustifyContent justifyContent;
-    private LineClamp lineClamp;
-    private Overflow overflow;
-    private Position position;
+public class Layout extends Div implements HasLayoutStyles {
 
     /**
-     * Creates a layout with the specified components.
+     * Creates a flex layout with the specified components.
      */
     public Layout(Component... components) {
         super(components);
-        initStyles();
-    }
-
-    private void initStyles() {
         setDisplay(Display.FLEX);
     }
 
     /**
-     * Sets how flex items are aligned along the cross axis.
+     * Replaces the content of this layout with the given components, skipping {@code null}s, and hides the
+     * layout when it ends up empty. Meant for optional slots such as a prefix or a list of actions.
      */
-    public void setAlignItems(AlignItems alignItems) {
-        if (this.alignItems != null) {
-            removeClassNames(this.alignItems.getClassName());
-        }
-        addClassNames(alignItems.getClassName());
-        this.alignItems = alignItems;
-    }
-
-    /**
-     * Sets how this element is aligned along the cross axis within its parent.
-     */
-    public void setAlignSelf(AlignSelf alignSelf) {
-        if (this.alignSelf != null) {
-            removeClassNames(this.alignSelf.getClassName());
-        }
-        addClassNames(alignSelf.getClassName());
-        this.alignSelf = alignSelf;
-    }
-
-    /**
-     * Sets how the element's total width and height are calculated.
-     */
-    public void setBoxSizing(BoxSizing boxSizing) {
-        if (this.boxSizing != null) {
-            removeClassNames(this.boxSizing.getClassName());
-        }
-        addClassNames(boxSizing.getClassName());
-        this.boxSizing = boxSizing;
-    }
-
-    /**
-     * Sets the display mode (flex or grid).
-     */
-    public void setDisplay(Display display) {
-        if (this.display != null) {
-            removeClassNames(this.display.getClassName());
-        }
-        addClassNames(display.getClassName());
-        this.display = display;
-    }
-
-    /**
-     * Sets the display mode for a specific breakpoint.
-     */
-    public void setDisplay(Breakpoint breakpoint, Display display) {
-        if (this.responsiveDisplay.get(breakpoint) != null) {
-            removeClassName(breakpoint.getPrefix() + ":" + this.responsiveDisplay.get(breakpoint).getClassName());
-        }
-        addClassNames(breakpoint.getPrefix() + ":" + display.getClassName());
-        this.responsiveDisplay.put(breakpoint, display);
-    }
-
-    /**
-     * Sets the direction flex items are placed in the flex container.
-     */
-    public void setFlexDirection(FlexDirection flexDirection) {
-        if (this.flexDirection != null) {
-            removeClassNames(this.flexDirection.getClassName());
-        }
-        addClassNames(flexDirection.getClassName());
-        this.flexDirection = flexDirection;
-    }
-
-    /**
-     * Sets the flex direction for a specific breakpoint.
-     */
-    public void setFlexDirection(Breakpoint breakpoint, FlexDirection flexDirection) {
-        if (this.responsiveFlexDirection.get(breakpoint) != null) {
-            removeClassName(breakpoint.getPrefix() + ":" + this.responsiveFlexDirection.get(breakpoint).getClassName());
-        }
-        addClassNames(breakpoint.getPrefix() + ":" + flexDirection.getClassName());
-        this.responsiveFlexDirection.put(breakpoint, flexDirection);
-    }
-
-    /**
-     * Sets the initial size of specified components before remaining space is distributed.
-     */
-    public void setFlexBasis(String flexBasis, Component... components) {
-        for (Component component : components) {
-            component.getStyle().setFlexBasis(flexBasis);
-        }
-    }
-
-    /**
-     * Makes this layout grow to fill available space.
-     */
-    public void setFlexGrow() {
-        addClassNames(LumoUtility.Flex.GROW);
-    }
-
-    /**
-     * Makes the specified components grow to fill available space.
-     */
-    public void setFlexGrow(Component... components) {
-        for (Component component : components) {
-            component.addClassNames(LumoUtility.Flex.GROW);
-        }
-    }
-
-    /**
-     * Sets whether flex items wrap onto multiple lines.
-     */
-    public void setFlexWrap(FlexWrap flexWrap) {
-        if (this.flexWrap != null) {
-            removeClassNames(this.flexWrap.getClassName());
-        }
-        addClassNames(flexWrap.getClassName());
-        this.flexWrap = flexWrap;
-    }
-
-    /**
-     * Sets both the column (horizontal) and row (vertical) gap between components.
-     */
-    public void setGap(Gap gap) {
-        setColumnGap(gap);
-        setRowGap(gap);
-    }
-
-    /**
-     * Sets the column (horizontal) gap between components.
-     */
-    public void setColumnGap(Gap gap) {
-        removeColumnGap();
-        this.addClassNames(gap.getColumnGap().getClassName());
-        this.colGap = gap.getColumnGap();
-    }
-
-    /**
-     * Sets the row (vertical) gap between components.
-     */
-    public void setRowGap(Gap gap) {
-        removeRowGap();
-        this.addClassNames(gap.getRowGap().getClassName());
-        this.rowGap = gap.getRowGap();
-    }
-
-    /**
-     * Removes both the column (horizontal) and row (vertical) gap between components.
-     */
-    public void removeGap() {
-        removeColumnGap();
-        removeRowGap();
-    }
-
-    /**
-     * Removes the column (horizontal) gap between components.
-     */
-    public void removeColumnGap() {
-        if (this.colGap != null) {
-            this.removeClassName(this.colGap.getClassName());
-        }
-        this.colGap = null;
-    }
-
-    /**
-     * Removes the row (vertical) gap between components.
-     */
-    public void removeRowGap() {
-        if (this.rowGap != null) {
-            this.removeClassName(this.rowGap.getClassName());
-        }
-        this.rowGap = null;
-    }
-
-    /**
-     * Sets the default number of grid columns.
-     */
-    public void setColumns(GridColumns gridColumns) {
-        if (this.gridColumns != null) {
-            removeClassNames(this.gridColumns.getClassName());
-        }
-        addClassNames(gridColumns.getClassName());
-        this.gridColumns = gridColumns;
-    }
-
-    /**
-     * Sets the number of grid columns for a given breakpoint.
-     */
-    public void setColumns(Breakpoint breakpoint, GridColumns gridColumns) {
-        if (this.responsiveColumns.get(breakpoint) != null) {
-            removeClassName(breakpoint.getPrefix() + ":" + this.responsiveColumns.get(breakpoint).getClassName());
-        }
-        addClassNames(breakpoint.getPrefix() + ":" + gridColumns.getClassName());
-        this.responsiveColumns.put(breakpoint, gridColumns);
-    }
-
-    /**
-     * Sets how many columns the specified components should span in a grid layout.
-     */
-    public void setColumnSpan(ColumnSpan columnSpan, Component... components) {
-        for (Component component : components) {
-            if (this.columnSpans.get(component) != null) {
-                component.removeClassName(this.columnSpans.get(component).getClassName());
+    public void setContent(Component... components) {
+        removeAll();
+        if (components != null) {
+            for (Component component : components) {
+                if (component != null) {
+                    add(component);
+                }
             }
-            component.addClassNames(columnSpan.getClassName());
-            this.columnSpans.put(component, columnSpan);
         }
-    }
-
-    /**
-     * Sets the justify content property.
-     */
-    public void setJustifyContent(JustifyContent justifyContent) {
-        if (this.justifyContent != null) {
-            removeClassName(this.justifyContent.getClassName());
-        }
-        addClassNames(justifyContent.getClassName());
-        this.justifyContent = justifyContent;
-    }
-
-    /**
-     * Sets the line clamp property.
-     */
-    public void setLineClamp(LineClamp lineClamp) {
-        if (this.lineClamp != null) {
-            removeClassName(this.lineClamp.getClassName());
-        }
-        addClassNames(lineClamp.getClassName());
-        this.lineClamp = lineClamp;
-    }
-
-    /**
-     * Sets the overflow property.
-     */
-    public void setOverflow(Overflow overflow) {
-        if (this.overflow != null) {
-            removeClassNames(this.overflow.getClassName());
-        }
-        addClassNames(overflow.getClassName());
-        this.overflow = overflow;
-    }
-
-    /**
-     * Sets the positioning method for the element.
-     */
-    public void setPosition(Position position) {
-        if (this.position != null) {
-            this.removeClassName(this.position.getClassName());
-        }
-        addClassNames(position.getClassName());
-        this.position = position;
+        setVisible(getComponentCount() > 0);
     }
 
     /**
      * Alignment options for flex items along the cross axis.
      */
-    public enum AlignItems {
+    public enum AlignItems implements UtilityClass {
         BASELINE(LumoUtility.AlignItems.BASELINE),
         CENTER(LumoUtility.AlignItems.CENTER),
         END(LumoUtility.AlignItems.END),
@@ -305,6 +53,7 @@ public class Layout extends Div {
             this.className = className;
         }
 
+        @Override
         public String getClassName() {
             return this.className;
         }
@@ -313,7 +62,7 @@ public class Layout extends Div {
     /**
      * Alignment options for individual flex items within their parent.
      */
-    public enum AlignSelf {
+    public enum AlignSelf implements UtilityClass {
         AUTO(LumoUtility.AlignSelf.AUTO),
         BASELINE(LumoUtility.AlignSelf.BASELINE),
         CENTER(LumoUtility.AlignSelf.CENTER),
@@ -327,6 +76,7 @@ public class Layout extends Div {
             this.className = className;
         }
 
+        @Override
         public String getClassName() {
             return this.className;
         }
@@ -335,7 +85,7 @@ public class Layout extends Div {
     /**
      * Box sizing calculation methods.
      */
-    public enum BoxSizing {
+    public enum BoxSizing implements UtilityClass {
         BORDER(LumoUtility.BoxSizing.BORDER),
         CONTENT(LumoUtility.BoxSizing.CONTENT);
 
@@ -345,6 +95,7 @@ public class Layout extends Div {
             this.className = className;
         }
 
+        @Override
         public String getClassName() {
             return this.className;
         }
@@ -353,7 +104,7 @@ public class Layout extends Div {
     /**
      * Horizontal gap sizes between grid or flex items.
      */
-    public enum ColumnGap {
+    public enum ColumnGap implements UtilityClass {
         PIXEL("gap-x-px"),
         XSMALL(LumoUtility.Gap.Column.XSMALL),
         SMALL(LumoUtility.Gap.Column.SMALL),
@@ -367,6 +118,7 @@ public class Layout extends Div {
             this.className = className;
         }
 
+        @Override
         public String getClassName() {
             return this.className;
         }
@@ -375,7 +127,7 @@ public class Layout extends Div {
     /**
      * Grid column span options (number of columns an element spans).
      */
-    public enum ColumnSpan {
+    public enum ColumnSpan implements UtilityClass {
         COLUMN_SPAN_1(LumoUtility.Grid.Column.COLUMN_SPAN_1),
         COLUMN_SPAN_2(LumoUtility.Grid.Column.COLUMN_SPAN_2),
         COLUMN_SPAN_3(LumoUtility.Grid.Column.COLUMN_SPAN_3),
@@ -396,6 +148,7 @@ public class Layout extends Div {
             this.className = className;
         }
 
+        @Override
         public String getClassName() {
             return this.className;
         }
@@ -404,7 +157,7 @@ public class Layout extends Div {
     /**
      * Display layout modes.
      */
-    public enum Display {
+    public enum Display implements UtilityClass {
         FLEX(LumoUtility.Display.FLEX),
         GRID(LumoUtility.Display.GRID);
 
@@ -414,6 +167,7 @@ public class Layout extends Div {
             this.className = className;
         }
 
+        @Override
         public String getClassName() {
             return this.className;
         }
@@ -422,7 +176,7 @@ public class Layout extends Div {
     /**
      * Flex container direction options.
      */
-    public enum FlexDirection {
+    public enum FlexDirection implements UtilityClass {
         COLUMN(LumoUtility.FlexDirection.COLUMN),
         COLUMN_REVERSE(LumoUtility.FlexDirection.COLUMN_REVERSE),
         ROW(LumoUtility.FlexDirection.ROW),
@@ -434,6 +188,7 @@ public class Layout extends Div {
             this.className = className;
         }
 
+        @Override
         public String getClassName() {
             return this.className;
         }
@@ -442,7 +197,7 @@ public class Layout extends Div {
     /**
      * Flex wrapping behavior options.
      */
-    public enum FlexWrap {
+    public enum FlexWrap implements UtilityClass {
         NOWRAP(LumoUtility.FlexWrap.NOWRAP),
         WRAP(LumoUtility.FlexWrap.WRAP),
         WRAP_REVERSE(LumoUtility.FlexWrap.WRAP_REVERSE);
@@ -453,6 +208,7 @@ public class Layout extends Div {
             this.className = className;
         }
 
+        @Override
         public String getClassName() {
             return this.className;
         }
@@ -461,7 +217,7 @@ public class Layout extends Div {
     /**
      * Gap sizes for both horizontal and vertical spacing.
      */
-    public enum Gap {
+    public enum Gap implements UtilityClass {
         PIXEL("gap-px"),
         XSMALL(LumoUtility.Gap.XSMALL),
         SMALL(LumoUtility.Gap.SMALL),
@@ -475,6 +231,7 @@ public class Layout extends Div {
             this.className = className;
         }
 
+        @Override
         public String getClassName() {
             return this.className;
         }
@@ -491,7 +248,7 @@ public class Layout extends Div {
     /**
      * Grid column count options (number of columns in the grid).
      */
-    public enum GridColumns {
+    public enum GridColumns implements UtilityClass {
         COLUMNS_1(LumoUtility.Grid.Column.COLUMNS_1),
         COLUMNS_2(LumoUtility.Grid.Column.COLUMNS_2),
         COLUMNS_3(LumoUtility.Grid.Column.COLUMNS_3),
@@ -511,6 +268,7 @@ public class Layout extends Div {
             this.className = className;
         }
 
+        @Override
         public String getClassName() {
             return this.className;
         }
@@ -519,7 +277,7 @@ public class Layout extends Div {
     /**
      * Line clamp options for limiting text to a specific number of lines.
      */
-    public enum LineClamp {
+    public enum LineClamp implements UtilityClass {
         LINE_CLAMP_1("line-clamp-1"),
         LINE_CLAMP_2("line-clamp-2"),
         LINE_CLAMP_3("line-clamp-3"),
@@ -531,6 +289,7 @@ public class Layout extends Div {
             this.className = className;
         }
 
+        @Override
         public String getClassName() {
             return this.className;
         }
@@ -539,7 +298,7 @@ public class Layout extends Div {
     /**
      * Vertical gap sizes between grid or flex items.
      */
-    public enum RowGap {
+    public enum RowGap implements UtilityClass {
         PIXEL("gap-y-px"),
         XSMALL(LumoUtility.Gap.Row.XSMALL),
         SMALL(LumoUtility.Gap.Row.SMALL),
@@ -553,6 +312,7 @@ public class Layout extends Div {
             this.className = className;
         }
 
+        @Override
         public String getClassName() {
             return this.className;
         }
@@ -561,7 +321,7 @@ public class Layout extends Div {
     /**
      * Alignment options for distributing items along the main axis.
      */
-    public enum JustifyContent {
+    public enum JustifyContent implements UtilityClass {
         AROUND(LumoUtility.JustifyContent.AROUND),
         BETWEEN(LumoUtility.JustifyContent.BETWEEN),
         CENTER(LumoUtility.JustifyContent.CENTER),
@@ -575,6 +335,7 @@ public class Layout extends Div {
             this.className = className;
         }
 
+        @Override
         public String getClassName() {
             return this.className;
         }
@@ -583,7 +344,7 @@ public class Layout extends Div {
     /**
      * Overflow behavior options for content that exceeds element boundaries.
      */
-    public enum Overflow {
+    public enum Overflow implements UtilityClass {
         AUTO(LumoUtility.Overflow.AUTO),
         HIDDEN(LumoUtility.Overflow.HIDDEN);
 
@@ -593,6 +354,7 @@ public class Layout extends Div {
             this.className = className;
         }
 
+        @Override
         public String getClassName() {
             return this.className;
         }
@@ -601,7 +363,7 @@ public class Layout extends Div {
     /**
      * Positioning methods for elements.
      */
-    public enum Position {
+    public enum Position implements UtilityClass {
         ABSOLUTE(LumoUtility.Position.ABSOLUTE),
         FIXED(LumoUtility.Position.FIXED),
         RELATIVE(LumoUtility.Position.RELATIVE),
@@ -614,6 +376,7 @@ public class Layout extends Div {
             this.className = className;
         }
 
+        @Override
         public String getClassName() {
             return this.className;
         }

@@ -5,6 +5,9 @@ import com.example.components.Layout;
 import com.vaadin.flow.component.customfield.CustomField;
 import com.vaadin.flow.component.textfield.TextField;
 
+/**
+ * A field for a credit card's number, expiration date and security code.
+ */
 public class CreditCardField extends CustomField<CreditCardField.CreditCard> {
 
     private final TextField number;
@@ -26,7 +29,7 @@ public class CreditCardField extends CustomField<CreditCardField.CreditCard> {
         expiration.setPlaceholder("Expiration date");
 
         csc = new TextField();
-        csc.addThemeName("Security code");
+        csc.setAriaLabel("Security code");
         csc.setPlaceholder("Security code");
 
         InputGroup row = new InputGroup(expiration, csc);
@@ -42,44 +45,11 @@ public class CreditCardField extends CustomField<CreditCardField.CreditCard> {
 
     @Override
     protected void setPresentationValue(CreditCard creditCard) {
-        creditCard.setNumber(number.getValue());
-        creditCard.setExpiration(expiration.getValue());
-        creditCard.setCSC(csc.getValue());
+        number.setValue(creditCard == null ? "" : creditCard.number());
+        expiration.setValue(creditCard == null ? "" : creditCard.expiration());
+        csc.setValue(creditCard == null ? "" : creditCard.csc());
     }
 
-    public static class CreditCard {
-        private String number;
-        private String expiration;
-        private String csc;
-
-        public CreditCard(String number, String expiration, String csc) {
-            this.number = number;
-            this.expiration = expiration;
-            this.csc = csc;
-        }
-
-        public String getNumber() {
-            return number;
-        }
-
-        public void setNumber(String number) {
-            this.number = number;
-        }
-
-        public String getExpiration() {
-            return expiration;
-        }
-
-        public void setExpiration(String expiration) {
-            this.expiration = expiration;
-        }
-
-        public String getCSC() {
-            return csc;
-        }
-
-        public void setCSC(String csc) {
-            this.csc = csc;
-        }
+    public record CreditCard(String number, String expiration, String csc) {
     }
 }

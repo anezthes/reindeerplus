@@ -1,7 +1,6 @@
 package com.example.components;
 
 import com.example.util.Breakpoint;
-import com.example.util.FlexRowBreakpoint;
 import com.vaadin.flow.theme.lumo.LumoUtility.Background;
 
 /**
@@ -9,44 +8,33 @@ import com.vaadin.flow.theme.lumo.LumoUtility.Background;
  */
 public class Highlights extends Layout {
 
-    private FlexRowBreakpoint breakpoint;
-
     /**
-     * Creates a highlights container with a medium breakpoint.
+     * Creates a highlights container that stacks the highlights below the medium breakpoint.
      */
     public Highlights(Highlight... highlights) {
-        initStyles();
-        add(highlights);
-    }
-
-    private void initStyles() {
         setBreakpoint(Breakpoint.MEDIUM);
         setFlexDirection(FlexDirection.COLUMN);
         setFlexWrap(FlexWrap.WRAP);
         setOverflow(Overflow.HIDDEN);
         setWidthFull();
+        add(highlights);
     }
 
     /**
      * Adds the given highlights and sets them to equal width.
      */
     public void add(Highlight... highlights) {
-        for (Highlight highlight : highlights) {
-            setFlexBasis("0", highlight);
-            setFlexGrow(highlight);
-        }
+        setFlexBasis("0", highlights);
+        setFlexGrow(highlights);
         super.add(highlights);
     }
 
     /**
-     * Applies the given flex-direction breakpoint.
+     * Sets the breakpoint from which the highlights are placed side by side.
      */
     public void setBreakpoint(Breakpoint breakpoint) {
-        if (this.breakpoint != null) {
-            removeClassNames(this.breakpoint.getClassName());
-        }
-        addClassNames(breakpoint.getFlexRowBreakpoint().getClassName());
-        this.breakpoint = breakpoint.getFlexRowBreakpoint();
+        removeResponsiveFlexDirection();
+        setFlexDirection(breakpoint, FlexDirection.ROW);
     }
 
     /**
@@ -55,7 +43,7 @@ public class Highlights extends Layout {
     @Override
     public void setColumnGap(Gap gap) {
         super.setColumnGap(gap);
-        removeClassNames(Background.BASE);
+        removeClassName(Background.BASE);
     }
 
     /**
@@ -64,7 +52,7 @@ public class Highlights extends Layout {
     @Override
     public void removeColumnGap() {
         super.removeColumnGap();
-        addClassNames(Background.BASE);
+        addClassName(Background.BASE);
     }
 
     /**
@@ -73,7 +61,7 @@ public class Highlights extends Layout {
     @Override
     public void setRowGap(Gap gap) {
         super.setRowGap(gap);
-        removeClassNames(Background.BASE);
+        removeClassName(Background.BASE);
     }
 
     /**
@@ -82,6 +70,6 @@ public class Highlights extends Layout {
     @Override
     public void removeRowGap() {
         super.removeRowGap();
-        addClassNames(Background.BASE);
+        addClassName(Background.BASE);
     }
 }

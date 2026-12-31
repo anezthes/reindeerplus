@@ -8,7 +8,6 @@ import com.vaadin.flow.theme.lumo.LumoUtility.*;
 
 public class ProductListItem extends com.vaadin.flow.component.html.ListItem {
 
-    // Components
     private final Layout image;
     private final Layout primary;
     private final Layout secondary;
@@ -22,7 +21,7 @@ public class ProductListItem extends com.vaadin.flow.component.html.ListItem {
         addClassNames(Background.BASE, Border.BOTTOM, Border.RIGHT, Display.FLEX, FlexDirection.COLUMN, Gap.MEDIUM,
                 Padding.Bottom.MEDIUM, Padding.Horizontal.LARGE, Padding.Top.LARGE);
 
-        this.image = new Layout(image);
+        this.image = new Layout();
         this.image.addClassNames(AspectRatio.VIDEO, BorderRadius.MEDIUM);
         this.image.setAlignItems(Layout.AlignItems.CENTER);
         this.image.setJustifyContent(Layout.JustifyContent.CENTER);
@@ -65,32 +64,20 @@ public class ProductListItem extends com.vaadin.flow.component.html.ListItem {
      * Sets the primary content.
      */
     public void setPrimary(Component... components) {
-        set(this.primary, components);
+        this.primary.setContent(components);
     }
 
     /**
      * Sets the secondary content.
      */
     public void setSecondary(Component... components) {
-        set(this.secondary, components);
+        this.secondary.setContent(components);
     }
 
     /**
      * Sets the actions.
      */
     public void setActions(Component... components) {
-        set(this.actions, components);
-    }
-
-    private void set(Layout layout, Component... components) {
-        layout.removeAll();
-        if (components != null) {
-            for (Component component : components) {
-                if (component != null) {
-                    layout.add(component);
-                }
-            }
-        }
-        layout.setVisible(layout.getComponentCount() > 0);
+        this.actions.setContent(components);
     }
 }

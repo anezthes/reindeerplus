@@ -71,7 +71,7 @@ public class ErrorSummary extends Layout implements HasAriaLabel, HasTheme, Focu
         beanValidationErrorsStream.forEach(errorMessage -> items.add(new ListItem(errorMessage)));
 
         if (!items.isEmpty()) {
-            return Optional.of(new ErrorSummary(String.format("There are %d errors:", items.size()),
+            return Optional.of(new ErrorSummary(items.size() == 1 ? "There is 1 error:" : String.format("There are %d errors:", items.size()),
                     items.toArray(new ListItem[0])));
         } else {
             return Optional.empty();

@@ -2,7 +2,7 @@ package com.example.util;
 
 import com.vaadin.flow.theme.lumo.LumoUtility;
 
-public enum BorderColor {
+public enum BorderColor implements UtilityClass {
     CONTRAST(LumoUtility.BorderColor.CONTRAST),
     CONTRAST_90(LumoUtility.BorderColor.CONTRAST_90),
     CONTRAST_80(LumoUtility.BorderColor.CONTRAST_80),
@@ -30,6 +30,7 @@ public enum BorderColor {
         this.className = className;
     }
 
+    @Override
     public String getClassName() {
         return this.className;
     }
