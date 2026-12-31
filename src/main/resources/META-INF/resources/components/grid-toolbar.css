@@ -1,0 +1,25 @@
+/* The toolbar for selected rows covers the default toolbar, and is hidden while it is inert */
+
+.grid-toolbar-selection {
+  /* Opaque, so that the default toolbar doesn't show through the tint */
+  background:
+    linear-gradient(var(--lumo-primary-color-10pct), var(--lumo-primary-color-10pct)),
+    var(--lumo-base-color);
+  inset: 0;
+  position: absolute;
+  transition: opacity 0.15s;
+
+  &[inert] {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 0.15s,
+      translate 0.15s;
+
+    &[inert] {
+      translate: 0 calc(var(--lumo-space-s) * -1);
+    }
+  }
+}

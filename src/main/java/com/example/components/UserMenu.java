@@ -6,11 +6,12 @@ import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.avatar.AvatarVariant;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.contextmenu.ContextMenu;
+import com.vaadin.flow.component.contextmenu.ContextMenuPosition;
 import com.vaadin.flow.component.contextmenu.MenuItem;
 import com.vaadin.flow.component.contextmenu.SubMenu;
-import com.vaadin.flow.component.html.Span;
-import com.vaadin.flow.component.menubar.MenuBar;
-import com.vaadin.flow.component.menubar.MenuBarVariant;
 import com.vaadin.flow.component.page.ColorScheme;
 import com.vaadin.flow.theme.lumo.LumoUtility.*;
 
@@ -18,30 +19,28 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The signed-in user as a single menu bar item, which opens the account links and the appearance settings.
+ * The signed-in user as a button, which opens a menu with the account links and the appearance settings.
  * Meant for the bottom of the drawer.
  */
-public class UserMenu extends MenuBar {
+public class UserMenu extends Button {
 
     private static final String COMPACT = "compact";
 
-    private final String name;
-    private final String email;
     private boolean compact;
 
     public UserMenu(String name, String email) {
-        this.name = name;
-        this.email = email;
-
-        addThemeVariants(MenuBarVariant.LUMO_TERTIARY);
+        addClassNames(Height.XLARGE, JustifyContent.START, Margin.Vertical.NONE);
+        addThemeVariants(ButtonVariant.LUMO_TERTIARY);
+        getElement().appendChild(createUser(name, email).getElement());
+        getElement().setAttribute("aria-expanded", "false");
+        getElement().setAttribute("aria-haspopup", "menu");
         setWidthFull();
 
-        MenuItem user = addItem(createUser());
-        user.addClassNames(Flex.GROW, Height.XLARGE, JustifyContent.START);
+        ContextMenu menu = new ContextMenu(this);
+        menu.setOpenOnClick(true);
+        menu.setPosition(ContextMenuPosition.TOP_START);
+        menu.addOpenedChangeListener(e -> getElement().setAttribute("aria-expanded", String.valueOf(e.isOpened())));
 
-        SubMenu menu = user.getSubMenu();
-        addItem(menu, createUser()).setEnabled(false);
-        menu.addSeparator();
         addItem(menu, "Account", MaterialSymbol.ACCOUNT_CIRCLE)
                 .addClickListener(e -> UI.getCurrent().navigate(ProfileView.class));
         addItem(menu, "Billing", MaterialSymbol.CREDIT_CARD);
@@ -53,19 +52,16 @@ public class UserMenu extends MenuBar {
         addItem(menu, "Sign out", MaterialSymbol.LOGOUT);
     }
 
-    private Component createUser() {
-        Avatar avatar = new Avatar(this.name);
+    private Component createUser(String name, String email) {
+        Avatar avatar = new Avatar(name);
         avatar.addThemeVariants(AvatarVariant.LUMO_SMALL);
         avatar.getElement().setAttribute("aria-hidden", "true");
         avatar.getElement().setAttribute("tabindex", "-1");
 
-        Span name = new Span(this.name);
-        name.addClassNames(FontWeight.MEDIUM, TextColor.BODY);
-
-        Span email = new Span(this.email);
-        email.addClassNames(FontSize.SMALL, TextColor.SECONDARY);
-
-        Layout text = new Layout(name, email);
+        Layout text = new Layout(
+                new Span(name, FontWeight.MEDIUM, TextColor.BODY),
+                new Span(email, FontSize.SMALL, FontWeight.NORMAL, TextColor.SECONDARY)
+        );
         text.addClassNames(LineHeight.XSMALL);
         text.setAlignItems(Layout.AlignItems.START);
         text.setFlexDirection(Layout.FlexDirection.COLUMN);
@@ -150,12 +146,8 @@ public class UserMenu extends MenuBar {
         return item;
     }
 
-    private MenuItem addItem(SubMenu menu, String text, MaterialSymbol symbol) {
-        return addItem(menu, createItem(text, symbol));
-    }
-
-    private MenuItem addItem(SubMenu menu, Component component) {
-        MenuItem item = menu.addItem(component);
+    private MenuItem addItem(ContextMenu menu, String text, MaterialSymbol symbol) {
+        MenuItem item = menu.addItem(createItem(text, symbol));
         item.addThemeNames(ItemTheme.NO_CHECKMARK);
         return item;
     }

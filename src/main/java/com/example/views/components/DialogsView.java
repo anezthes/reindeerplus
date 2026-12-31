@@ -9,13 +9,18 @@ import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Unit;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.confirmdialog.ConfirmDialog;
 import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.theme.lumo.LumoUtility.AlignItems;
+import com.vaadin.flow.theme.lumo.LumoUtility.Background;
+import com.vaadin.flow.theme.lumo.LumoUtility.BorderRadius;
+import com.vaadin.flow.theme.lumo.LumoUtility.FontSize;
 import com.vaadin.flow.theme.lumo.LumoUtility.Margin;
+import com.vaadin.flow.theme.lumo.LumoUtility.Padding;
+import com.vaadin.flow.theme.lumo.LumoUtility.TextAlignment;
 import com.vaadin.flow.theme.lumo.LumoUtility.TextColor;
 
 @PageTitle("Dialogs")
@@ -31,9 +36,10 @@ public class DialogsView extends ComponentView {
                 new Button("Top-icon dialog", e -> createTopIconDialog().open())
         ));
 
-        addH2("Alert", "A confirm dialog interrupts with a question that has to be answered before continuing.");
+        addH2("Alert");
         add(createButtons(
                 new Button("Alert dialog", e -> createAlertDialog().open()),
+                new Button("Centered alert dialog", e -> createCenteredAlertDialog().open()),
                 new Button("Destructive alert dialog", e -> createDestructiveAlertDialog().open())
         ));
 
@@ -76,24 +82,79 @@ public class DialogsView extends ComponentView {
         return dialog;
     }
 
-    private ConfirmDialog createAlertDialog() {
-        ConfirmDialog dialog = new ConfirmDialog();
-        dialog.setHeader("Discard unsaved changes?");
-        dialog.setText("Anything you have written since the last save will be lost.");
-        dialog.setCancelable(true);
-        dialog.setCancelText("Keep editing");
-        dialog.setConfirmText("Discard");
+    private Dialog createAlertDialog() {
+        Dialog dialog = createAlertDialog("Discard unsaved changes?",
+                "Anything you have written since the last save will be lost.", false);
+        dialog.setMaxWidth(24, Unit.REM);
+
+        Button discard = new Button("Discard", e -> dialog.close());
+        discard.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+        dialog.getFooter().add(new Button("Keep editing", e -> dialog.close()), discard);
+
         return dialog;
     }
 
-    private ConfirmDialog createDestructiveAlertDialog() {
-        ConfirmDialog dialog = new ConfirmDialog();
-        dialog.setHeader("Delete this workspace?");
-        dialog.setText("Everything inside it will be deleted for everyone.");
-        dialog.setCancelable(true);
-        dialog.setConfirmText("Delete");
-        dialog.setConfirmButtonTheme("error primary");
+    private Dialog createCenteredAlertDialog() {
+        Dialog dialog = createAlertDialog("Turn on location access?",
+                "Nearby results only show up while location access is on. You can turn it off again at any time.",
+                true);
+        dialog.setMaxWidth(20, Unit.REM);
+
+        Button turnOn = new Button("Turn on", e -> dialog.close());
+        turnOn.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
+        dialog.getFooter().add(createEqualWidthActions(new Button("Not now", e -> dialog.close()), turnOn));
+
         return dialog;
+    }
+
+    private Dialog createDestructiveAlertDialog() {
+        Dialog dialog = createAlertDialog("Delete this workspace?",
+                "Everything inside it will be deleted for everyone.", true,
+                MaterialSymbol.ERROR.create(Background.ERROR_10, BorderRadius.LARGE, Margin.Bottom.MEDIUM,
+                        Padding.SMALL, TextColor.ERROR));
+        dialog.setMaxWidth(20, Unit.REM);
+
+        Button delete = new Button("Delete", e -> dialog.close());
+        delete.addThemeVariants(ButtonVariant.LUMO_ERROR);
+        dialog.getFooter().add(createEqualWidthActions(new Button("Cancel", e -> dialog.close()), delete));
+
+        return dialog;
+    }
+
+    /**
+     * Creates a dialog with a title and a message in its content area, below the given media, if any. It has the
+     * alert dialog role and takes an answer from its actions only, not from a click outside of it.
+     */
+    private Dialog createAlertDialog(String titleText, String messageText, boolean centered, Component... media) {
+        H2 title = new H2(titleText);
+        title.addClassNames(FontSize.MEDIUM);
+
+        Paragraph message = new Paragraph(messageText);
+        message.addClassNames(FontSize.SMALL, Margin.Bottom.NONE, Margin.Top.XSMALL, TextColor.SECONDARY);
+
+        Layout content = new Layout(media);
+        content.add(title, message);
+        content.setFlexDirection(Layout.FlexDirection.COLUMN);
+        if (centered) {
+            content.addClassNames(TextAlignment.CENTER);
+            content.setAlignItems(Layout.AlignItems.CENTER);
+        }
+
+        Dialog dialog = new Dialog(content);
+        dialog.getElement().setAttribute("aria-label", titleText);
+        dialog.setAriaDescribedBy(message);
+        dialog.setCloseOnOutsideClick(false);
+        dialog.setRole("alertdialog");
+        return dialog;
+    }
+
+    private Component createEqualWidthActions(Button... actions) {
+        Layout layout = new Layout(actions);
+        layout.setColumns(Layout.GridColumns.COLUMNS_2);
+        layout.setDisplay(Layout.Display.GRID);
+        layout.setGap(Layout.Gap.SMALL);
+        layout.setWidthFull();
+        return layout;
     }
 
     private Dialog createDrawer(String theme) {
