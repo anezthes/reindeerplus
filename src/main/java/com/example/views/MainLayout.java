@@ -2,9 +2,9 @@ package com.example.views;
 
 import com.example.components.Layout;
 import com.example.components.MaterialSymbol;
+import com.example.components.UserMenu;
 import com.example.components.dialog.MessagesDialog;
 import com.example.components.dialog.NotificationsDialog;
-import com.example.components.dialog.UserDialog;
 import com.example.views.ai.InputView;
 import com.example.views.components.*;
 import com.example.views.templates.*;
@@ -13,9 +13,9 @@ import com.vaadin.flow.component.badge.Badge;
 import com.vaadin.flow.component.badge.BadgeVariant;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
-import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.html.Footer;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Header;
 import com.vaadin.flow.component.html.Span;
@@ -70,7 +70,7 @@ public class MainLayout extends AppLayout implements AfterNavigationObserver {
         notificationsBadge.addThemeVariants(BadgeVariant.DOT, BadgeVariant.ERROR);
 
         Button notificationsButton = new Button(MaterialSymbol.NOTIFICATIONS.create());
-        notificationsButton.addClassNames(Margin.Start.XSMALL);
+        notificationsButton.addClassNames(Margin.End.SMALL, Margin.Start.XSMALL);
         notificationsButton.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
         notificationsButton.setAriaLabel("View notifications (2)");
         notificationsButton.setSuffixComponent(notificationsBadge);
@@ -79,15 +79,8 @@ public class MainLayout extends AppLayout implements AfterNavigationObserver {
         NotificationsDialog notificationsDialog = new NotificationsDialog();
         notificationsDialog.setTarget(notificationsButton);
 
-        Avatar avatar = new Avatar("John Smith");
-        avatar.addClassNames(Margin.Horizontal.SMALL);
-        avatar.setTooltipEnabled(true);
-
-        UserDialog userDialog = new UserDialog();
-        userDialog.setTarget(avatar);
-
         addToNavbar(true, toggle, viewTitle, messageButton, messagesDialog, notificationsButton,
-                notificationsDialog, avatar);
+                notificationsDialog);
     }
 
     private void addDrawerContent() {
@@ -109,13 +102,15 @@ public class MainLayout extends AppLayout implements AfterNavigationObserver {
         Scroller scroller = new Scroller(nav);
         scroller.addThemeVariants(ScrollerVariant.LUMO_OVERFLOW_INDICATORS);
 
-        addToDrawer(header, scroller);
+        Footer footer = new Footer(new UserMenu("John Smith", "john.smith@email.com"));
+        footer.addClassNames(Padding.SMALL);
+
+        addToDrawer(header, scroller, footer);
     }
 
     private SideNav createComponentNavigation() {
         SideNav nav = new SideNav("Components");
         nav.addItem(new SideNavItem("App bars", AppBarsView.class, MaterialSymbol.TOOLBAR.create()));
-        nav.addItem(new SideNavItem("Breadcrumbs", BreadcrumbsView.class, MaterialSymbol.MORE_HORIZ.create()));
         nav.addItem(new SideNavItem("Checkboxes", CheckboxesView.class, MaterialSymbol.CHECK_BOX.create()));
         nav.addItem(new SideNavItem("Dialogs", DialogsView.class, MaterialSymbol.WEB_ASSET.create()));
         nav.addItem(new SideNavItem("Empty states", EmptyStatesView.class, MaterialSymbol.DOCUMENT_SEARCH.create()));

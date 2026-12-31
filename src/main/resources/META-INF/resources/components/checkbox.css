@@ -8,29 +8,108 @@ vaadin-checkbox-group[theme~='dividers'] vaadin-checkbox + vaadin-checkbox {
 /*
  * Theme: switch
  *
- * Renders the checkboxes of a group as switches. For a single switch, use the Switch component.
+ * Renders the checkboxes of a group as switches, matching Vaadin's Switch component in Lumo.
+ * For a single switch, use the Switch component.
  */
 
 vaadin-checkbox-group[theme~='switch'] vaadin-checkbox {
-  &::part(checkbox) {
-    border-radius: 9999px;
-    width: var(--lumo-size-s);
+  --_switch-height: round(1.25em, 2px);
+  --_switch-width: round(2em, 2px);
+
+  --_switch-background: light-dark(var(--lumo-contrast-50pct), var(--lumo-contrast-40pct));
+  --_switch-border-color: transparent;
+  --_switch-marker-color: var(--lumo-tint);
+  --_switch-marker-scale: 1;
+  --_switch-marker-shadow: var(--lumo-box-shadow-xs);
+
+  --vaadin-checkbox-background: var(--_switch-background);
+  --vaadin-checkbox-background-hover: var(--_switch-background);
+  --vaadin-checkbox-border-radius: 9999px;
+  --vaadin-checkbox-checkmark-char: '';
+  --vaadin-checkbox-disabled-background: var(--_switch-background);
+  --vaadin-checkbox-readonly-checked-background: var(--_switch-background);
+
+  &[checked] {
+    --_switch-marker-color: var(--lumo-primary-contrast-color);
   }
 
-  &::part(checkbox)::after {
-    background-color: var(--lumo-secondary-text-color);
-    border-radius: 9999px;
-    content: '';
-    height: calc(var(--_checkbox-size) / 1.5);
+  &[disabled] {
+    --_switch-background: var(--lumo-contrast-10pct);
+    --_switch-marker-color: var(--lumo-tint-30pct);
+    --_switch-marker-shadow: none;
+  }
+
+  &[disabled][checked] {
+    --_switch-background: var(--lumo-primary-color-10pct);
+  }
+
+  &[readonly] {
+    --_switch-background: transparent;
+    --_switch-border-color: var(--lumo-contrast-30pct);
+    --_switch-marker-color: var(--lumo-contrast-50pct);
+    --_switch-marker-scale: 0.8;
+    --_switch-marker-shadow: none;
+  }
+
+  &[readonly][checked] {
+    --_switch-border-color: var(--lumo-contrast-50pct);
+    --_switch-marker-color: var(--lumo-secondary-text-color);
+  }
+
+  /* Track */
+
+  &::part(checkbox) {
+    align-self: center;
+    border: 2px solid var(--_switch-border-color);
+    box-sizing: border-box;
+    height: var(--_switch-height);
+    width: var(--_switch-width);
+  }
+
+  &[active]::part(checkbox) {
+    transform: scale(0.95);
+  }
+
+  &::part(checkbox)::before {
     inset: 0;
-    margin: calc(var(--_checkbox-size) / 6);
+    position: absolute;
+  }
+
+  &:not([active])::part(checkbox)::before {
+    transform: scaleX(1.4) scaleY(1.7);
+  }
+
+  /* Label: laid out like the switch's, so that rows are the same height */
+
+  &::part(label) {
+    align-self: center;
+    display: block;
+  }
+
+  /* Marker */
+
+  &::part(checkbox)::after {
+    aspect-ratio: 1;
+    background: var(--_switch-marker-color);
+    border: 1px solid transparent;
+    border-radius: inherit;
+    box-shadow: var(--_switch-marker-shadow);
+    box-sizing: border-box;
+    font-size: inherit; /* The checkmark has its own font size, which would throw off the em-based sizes */
+    height: 100%;
+    inset: 0 auto auto;
+    inset-inline-start: 0;
     opacity: 1;
-    transition: transform 0.2s;
-    width: calc(var(--_checkbox-size) / 1.5);
+    scale: var(--_switch-marker-scale);
+    transition: background-color 0.1s;
+    width: auto;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: 0.1s;
+    }
   }
 
   &[checked]::part(checkbox)::after {
-    background-color: var(--lumo-primary-contrast-color);
-    transform: translateX(calc(var(--lumo-size-s) - var(--_checkbox-size)));
+    inset-inline-start: calc(var(--_switch-width) - var(--_switch-height));
   }
 }

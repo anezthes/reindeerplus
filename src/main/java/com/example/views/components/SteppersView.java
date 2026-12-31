@@ -44,7 +44,7 @@ public class SteppersView extends ComponentView {
 
     private Stepper createVerticalStepper() {
         Step step1 = new Step("Quantum flux analysis", "Initiate the quantum flux analysis for dimensional harmonization", AppBarsView.class);
-        Step step2 = new Step("Nebulicious configuration", "Configure the nebulicious parameters for intergalactic harmonization", BreadcrumbsView.class);
+        Step step2 = new Step("Nebulicious configuration", "Configure the nebulicious parameters for intergalactic harmonization", DialogsView.class);
         Step step3 = new Step("Hyperspectral calibrations", "Perform hyperspectral calibrations to optimize quantum entanglement matrices", SteppersView.class);
         Step step4 = new Step("Transmogrification validation", "Validate transmogrification integrity for inter-realm transference.", CheckboxesView.class);
 

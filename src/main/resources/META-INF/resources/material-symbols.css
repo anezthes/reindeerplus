@@ -5,6 +5,19 @@
   src: url('fonts/MaterialSymbols.ttf') format('truetype');
 }
 
+/*
+ * An inline box takes its height from the font's ascent and descent, not from the line height. Without this
+ * the icon is taller than its font size and sits off-center wherever its parent isn't a flex container,
+ * for example in icon-only buttons and badges.
+ *
+ * :where() keeps the specificity at zero, so display utilities such as .hidden still win.
+ */
+
+:where(.material-symbols) {
+  display: inline-flex;
+  vertical-align: bottom;
+}
+
 .material-symbols {
   font-family: 'Material Symbols';
   font-size: var(--material-symbols-font-size, var(--lumo-icon-size-m));
@@ -15,11 +28,6 @@
   text-transform: none;
   white-space: nowrap;
   word-wrap: normal;
-
-  &:is([slot='prefix'], [slot='suffix']) {
-    display: inline-flex;
-    vertical-align: bottom;
-  }
 
   /*
    * Lumo's icon size utilities set a fixed width and height, which suits <vaadin-icon>.
