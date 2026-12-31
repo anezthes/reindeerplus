@@ -15,10 +15,7 @@
 @import url('./components/upload.css');
 
 /* Themes */
-@import url('./themes/carbon.css');
 @import url('./themes/compact.css');
-@import url('./themes/material/styles.css');
-@import url('./themes/radix.css');
 
 /* Icons */
 @import url('./material-symbols.css');
