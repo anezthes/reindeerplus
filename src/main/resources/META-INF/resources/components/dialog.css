@@ -1,0 +1,83 @@
+/* Theme: drawer */
+
+vaadin-dialog:is([theme~='drawer-top'], [theme~='drawer-end'], [theme~='drawer-bottom'], [theme~='drawer-start']) {
+  --_drawer-offset: 0 0;
+  --vaadin-overlay-viewport-inset: 0px;
+
+  &::part(overlay) {
+    border-radius: 0;
+    position: absolute;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::part(overlay) {
+      animation: 0.2s cubic-bezier(0.215, 0.61, 0.355, 1) both drawer-enter;
+    }
+
+    &:not([opened])::part(overlay) {
+      animation: 0.2s cubic-bezier(0.55, 0.055, 0.675, 0.19) both drawer-exit;
+    }
+  }
+}
+
+vaadin-dialog:is([theme~='drawer-top'], [theme~='drawer-bottom'])::part(overlay) {
+  inset-inline: 0;
+  width: auto;
+}
+
+vaadin-dialog:is([theme~='drawer-start'], [theme~='drawer-end'])::part(overlay) {
+  inset-block: 0;
+  width: 24rem;
+}
+
+vaadin-dialog[theme~='drawer-top'] {
+  --_drawer-offset: 0 -100%;
+
+  &::part(overlay) {
+    inset-block-start: 0;
+  }
+}
+
+vaadin-dialog[theme~='drawer-end'] {
+  --_drawer-offset: 100% 0;
+
+  &:dir(rtl) {
+    --_drawer-offset: -100% 0;
+  }
+
+  &::part(overlay) {
+    inset-inline-end: 0;
+  }
+}
+
+vaadin-dialog[theme~='drawer-bottom'] {
+  --_drawer-offset: 0 100%;
+
+  &::part(overlay) {
+    inset-block-end: 0;
+  }
+}
+
+vaadin-dialog[theme~='drawer-start'] {
+  --_drawer-offset: -100% 0;
+
+  &:dir(rtl) {
+    --_drawer-offset: 100% 0;
+  }
+
+  &::part(overlay) {
+    inset-inline-start: 0;
+  }
+}
+
+@keyframes drawer-enter {
+  from {
+    translate: var(--_drawer-offset);
+  }
+}
+
+@keyframes drawer-exit {
+  to {
+    translate: var(--_drawer-offset);
+  }
+}

@@ -1,0 +1,12 @@
+/* Theme: no checkmark */
+
+:is(vaadin-context-menu-item, vaadin-menu-bar-item)[theme~='no-checkmark'] {
+  --_lumo-item-selected-icon-display: none;
+  padding-inline-start: var(--_lumo-list-box-item-padding-left);
+}
+
+/* A list box passes the variant on to its items, which don't have a submenu arrow to make room for either */
+vaadin-list-box[theme~='no-checkmark'] > vaadin-item {
+  --_lumo-item-selected-icon-display: none;
+  padding-inline: var(--lumo-space-s);
+}

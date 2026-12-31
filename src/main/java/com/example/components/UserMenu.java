@@ -1,6 +1,6 @@
 package com.example.components;
 
-import com.example.theme.MenuBarItemTheme;
+import com.example.theme.ItemTheme;
 import com.example.views.templates.ProfileView;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.UI;
@@ -156,7 +156,7 @@ public class UserMenu extends MenuBar {
 
     private MenuItem addItem(SubMenu menu, Component component) {
         MenuItem item = menu.addItem(component);
-        item.addThemeNames(MenuBarItemTheme.NO_CHECKMARK);
+        item.addThemeNames(ItemTheme.NO_CHECKMARK);
         return item;
     }
 

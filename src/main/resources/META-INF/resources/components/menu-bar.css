@@ -15,10 +15,3 @@ vaadin-menu-bar {
     border-radius: var(--lumo-border-radius-m);
   }
 }
-
-/* Theme: no checkmark */
-
-vaadin-menu-bar-item[theme~='no-checkmark'] {
-  --_lumo-item-selected-icon-display: none;
-  padding-left: var(--_lumo-list-box-item-padding-left);
-}
