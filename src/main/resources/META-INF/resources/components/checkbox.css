@@ -1,43 +1,36 @@
-/* Dividers */
+/* Theme: dividers */
 
-vaadin-checkbox-group[theme~="dividers"] vaadin-checkbox {
-    position: relative;
+vaadin-checkbox-group[theme~='dividers'] vaadin-checkbox + vaadin-checkbox {
+  border-block-start: 1px var(--lumo-utility-border-style, solid)
+    var(--lumo-utility-border-color, var(--lumo-contrast-10pct));
 }
 
-vaadin-checkbox-group[theme~="dividers"] vaadin-checkbox + vaadin-checkbox {
-    border-block-start: 1px var(--lumo-utility-border-style, solid) var(--lumo-utility-border-color, var(--lumo-contrast-10pct));
-}
+/*
+ * Theme: switch
+ *
+ * Renders the checkboxes of a group as switches. For a single switch, use the Switch component.
+ */
 
-/* Switch */
-
-:is(
-    vaadin-checkbox-group[theme~="switch"] vaadin-checkbox,
-    vaadin-checkbox[theme~="switch"]
-)::part(checkbox) {
+vaadin-checkbox-group[theme~='switch'] vaadin-checkbox {
+  &::part(checkbox) {
     border-radius: 9999px;
     width: var(--lumo-size-s);
-}
+  }
 
-:is(
-    vaadin-checkbox-group[theme~="switch"] vaadin-checkbox,
-    vaadin-checkbox[theme~="switch"]
-)::part(checkbox)::after {
-    content: "";
-    height: calc(var(--_checkbox-size) / 1.5);
-    width: calc(var(--_checkbox-size) / 1.5);
+  &::part(checkbox)::after {
     background-color: var(--lumo-secondary-text-color);
     border-radius: 9999px;
+    content: '';
+    height: calc(var(--_checkbox-size) / 1.5);
     inset: 0;
     margin: calc(var(--_checkbox-size) / 6);
     opacity: 1;
     transition: transform 0.2s;
-}
+    width: calc(var(--_checkbox-size) / 1.5);
+  }
 
-:is(
-    vaadin-checkbox-group[theme~="switch"] vaadin-checkbox[checked],
-    vaadin-checkbox[checked][theme~="switch"]
-)::part(checkbox)::after {
+  &[checked]::part(checkbox)::after {
     background-color: var(--lumo-primary-contrast-color);
     transform: translateX(calc(var(--lumo-size-s) - var(--_checkbox-size)));
+  }
 }
-

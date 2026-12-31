@@ -16,7 +16,7 @@ public class RouterLinkListItem extends ListItem {
         this.link = new RouterLink();
         this.link.add(this.prefix, this.column, this.suffix);
         this.link.addClassNames(AlignItems.CENTER, Background.BASE, "hover:bg-contrast-5", Display.FLEX, Gap.MEDIUM,
-                Padding.Horizontal.MEDIUM, Padding.Vertical.SMALL, Position.RELATIVE, TextColor.BODY, "no-underline");
+                Padding.Horizontal.MEDIUM, Padding.Vertical.SMALL, Position.RELATIVE, TextColor.BODY, "hover:no-underline");
         add(this.link);
     }
 

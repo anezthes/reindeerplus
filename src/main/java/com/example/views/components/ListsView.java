@@ -1,13 +1,13 @@
 package com.example.views.components;
 
-import com.example.components.Badge;
 import com.example.components.Layout;
 import com.example.components.MaterialSymbol;
 import com.example.components.Tag;
 import com.example.components.list.*;
-import com.example.util.BadgeVariant;
 import com.example.util.Color;
 import com.example.views.MainLayout;
+import com.vaadin.flow.component.badge.Badge;
+import com.vaadin.flow.component.badge.BadgeVariant;
 import com.vaadin.flow.component.Text;
 import com.vaadin.flow.component.Unit;
 import com.vaadin.flow.component.avatar.Avatar;
@@ -102,7 +102,7 @@ public class ListsView extends ComponentView {
     }
 
     private RouterLink createSuffix(String label) {
-        RouterLink link = new RouterLink("", HighlightsView.class);
+        RouterLink link = new RouterLink("", ListsView.class);
         link.add(MaterialSymbol.ARROW_RIGHT_ALT.create(IconSize.SMALL, TextColor.SECONDARY));
         link.addClassNames(Display.FLEX, Padding.SMALL);
         link.getElement().setAttribute("aria-label", label);
@@ -244,6 +244,12 @@ public class ListsView extends ComponentView {
         );
     }
 
+    private Badge createBadge(String text, BadgeVariant variant) {
+        Badge badge = new Badge(text);
+        badge.addThemeVariants(variant);
+        return badge;
+    }
+
     private List createTimeline() {
         TimelineListItem item1 = new TimelineListItem(
                 MaterialSymbol.CHECK, Color.Background.SUCCESS, Color.Text.SUCCESS_CONTRAST,
@@ -255,9 +261,9 @@ public class ListsView extends ComponentView {
                 MaterialSymbol.TAG, Color.Background.PRIMARY, Color.Text.PRIMARY_CONTRAST,
                 PERSON_2, new Span(
                 new Text(" added labels "),
-                new Badge("bug", BadgeVariant.ERROR, BadgeVariant.PILL),
+                createBadge("bug", BadgeVariant.ERROR),
                 new Text(" "),
-                new Badge("a11y", BadgeVariant.SUCCESS, BadgeVariant.PILL)
+                createBadge("a11y", BadgeVariant.SUCCESS)
         ), "4d ago"
         );
         item2.setAvatarImage(PERSON_2_IMG);

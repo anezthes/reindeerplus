@@ -61,33 +61,21 @@ public class ImageListItem extends com.vaadin.flow.component.html.ListItem {
      * Sets the primary content.
      */
     public void setPrimary(Component... components) {
-        set(this.primary, components);
+        this.primary.setContent(components);
     }
 
     /**
      * Sets the secondary content.
      */
     public void setSecondary(Component... components) {
-        set(this.secondary, components);
+        this.secondary.setContent(components);
     }
 
     /**
      * Sets the actions.
      */
     public void setActions(Component... components) {
-        set(this.actions, components);
-    }
-
-    private void set(Layout layout, Component... components) {
-        layout.removeAll();
-        if (components != null) {
-            for (Component component : components) {
-                if (component != null) {
-                    layout.add(component);
-                }
-            }
-        }
-        layout.setVisible(layout.getComponentCount() > 0);
+        this.actions.setContent(components);
     }
 
 }

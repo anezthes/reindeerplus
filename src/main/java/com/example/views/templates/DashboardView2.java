@@ -1,11 +1,12 @@
 package com.example.views.templates;
 
 import com.example.components.*;
-import com.example.util.BadgeVariant;
 import com.example.util.Color;
 import com.example.util.Font;
 import com.example.views.MainLayout;
+import com.vaadin.flow.component.badge.Badge;
 import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.Text;
 import com.vaadin.flow.component.Unit;
 import com.vaadin.flow.component.avatar.AvatarGroup;
 import com.vaadin.flow.component.button.Button;
@@ -137,9 +138,11 @@ public class DashboardView2 extends Main {
         button.setAriaLabel("Clear " + text);
         button.setTooltipText("Clear " + text);
 
-        Badge badge = new Badge(text);
-        badge.add(button);
-        badge.addThemeVariants(BadgeVariant.PILL);
+        Span content = new Span(new Text(text), button);
+        content.addClassNames(AlignItems.CENTER, Display.FLEX, Gap.SMALL);
+
+        Badge badge = new Badge();
+        badge.setContent(content);
         return badge;
     }
 

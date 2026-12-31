@@ -1,0 +1,26 @@
+/* Inline notification: an info, success or error message that's part of the page */
+
+.inline-notification {
+  /* The tint is layered on top of the base color, so that the notification stays opaque */
+  background-image: linear-gradient(var(--inline-notification-tint), var(--inline-notification-tint));
+
+  /* Theme: info */
+  &[theme~='info'] {
+    --inline-notification-tint: var(--lumo-primary-color-10pct);
+  }
+
+  /* Theme: success */
+  &[theme~='success'] {
+    --inline-notification-tint: var(--lumo-success-color-10pct);
+  }
+
+  /* Theme: error */
+  &[theme~='error'] {
+    --inline-notification-tint: var(--lumo-error-color-10pct);
+  }
+
+  /* Theme: accent border */
+  &[theme~='accent-border'] {
+    border-inline-start: var(--lumo-space-xs) solid var(--lumo-utility-border-color);
+  }
+}

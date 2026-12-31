@@ -21,14 +21,14 @@ public class FileListItem extends ListItem {
         setGap(Layout.Gap.SMALL);
     }
 
-    private Component createFileIcon(String fileName) {
+    private Component createFileIcon(String extension) {
         Layout corner = new Layout();
         corner.addClassNames(Background.CONTRAST_50, Position.End.NONE, Position.Top.NONE);
         corner.setHeight(30, Unit.PERCENTAGE);
         corner.setPosition(Layout.Position.ABSOLUTE);
         corner.setWidth(30, Unit.PERCENTAGE);
 
-        Layout fileIcon = new Layout(corner, new Span(fileName.substring(fileName.lastIndexOf(".") + 1)));
+        Layout fileIcon = new Layout(corner, new Span(extension));
         fileIcon.addClassNames(Background.PRIMARY, BorderRadius.SMALL, FontSize.XXSMALL, FontWeight.MEDIUM,
                 Padding.XSMALL, TextColor.PRIMARY_CONTRAST);
         fileIcon.getStyle().set("clip-path", "polygon(0% 0%, 70% 0%, 100% 30%, 100% 100%, 0% 100%)");

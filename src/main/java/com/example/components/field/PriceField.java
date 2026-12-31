@@ -3,11 +3,13 @@ package com.example.components.field;
 import com.example.components.InputGroup;
 import com.example.components.MaterialSymbol;
 import com.vaadin.flow.component.customfield.CustomField;
-import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.select.Select;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.theme.lumo.LumoUtility.IconSize;
 
+/**
+ * A field for an amount and its currency.
+ */
 public class PriceField extends CustomField<PriceField.Price> {
 
     public static final String EUR = "EUR";
@@ -52,15 +54,12 @@ public class PriceField extends CustomField<PriceField.Price> {
     }
 
     private void updateAmountPrefix() {
-        Span prefix;
-        if (currency.getValue().equals(EUR)) {
-            prefix = MaterialSymbol.EURO.create(IconSize.SMALL);
-        } else if (currency.getValue().equals(GBP)) {
-            prefix = MaterialSymbol.CURRENCY_POUND.create(IconSize.SMALL);
-        } else {
-            prefix = MaterialSymbol.ATTACH_MONEY.create(IconSize.SMALL);
-        }
-        amount.setPrefixComponent(prefix);
+        MaterialSymbol symbol = switch (currency.getValue()) {
+            case EUR -> MaterialSymbol.EURO;
+            case GBP -> MaterialSymbol.CURRENCY_POUND;
+            default -> MaterialSymbol.ATTACH_MONEY;
+        };
+        amount.setPrefixComponent(symbol.create(IconSize.SMALL));
     }
 
     @Override
@@ -70,33 +69,10 @@ public class PriceField extends CustomField<PriceField.Price> {
 
     @Override
     protected void setPresentationValue(Price price) {
-        amount.setValue(price.getAmount());
-        currency.setValue(price.getCurrency());
+        amount.setValue(price == null ? "" : price.amount());
+        currency.setValue(price == null ? EUR : price.currency());
     }
 
-    public static class Price {
-        private String amount;
-        private String currency;
-
-        public Price(String amount, String currency) {
-            this.amount = amount;
-            this.currency = currency;
-        }
-
-        public String getAmount() {
-            return amount;
-        }
-
-        public void setAmount(String amount) {
-            this.amount = amount;
-        }
-
-        public String getCurrency() {
-            return currency;
-        }
-
-        public void setCurrency(String currency) {
-            this.currency = currency;
-        }
+    public record Price(String amount, String currency) {
     }
 }

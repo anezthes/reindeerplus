@@ -17,7 +17,7 @@ public class MessageLinkListItem extends RouterLinkListItem {
 
         setPrimary(
                 new Span(name, FontWeight.SEMIBOLD),
-                new Span(formatTimeAgo(dateTime), TextColor.SECONDARY)
+                new Span(MessageListItem.formatTimeAgo(dateTime), TextColor.SECONDARY)
         );
         this.primary.addClassNames(FontSize.SMALL);
         this.primary.setAlignItems(Layout.AlignItems.BASELINE);
@@ -27,9 +27,5 @@ public class MessageLinkListItem extends RouterLinkListItem {
         this.secondary.setLineClamp(Layout.LineClamp.LINE_CLAMP_2);
 
         setRoute(navigationTarget);
-    }
-
-    public static String formatTimeAgo(LocalDateTime dateTime) {
-        return MessageListItem.formatTimeAgo(dateTime);
     }
 }

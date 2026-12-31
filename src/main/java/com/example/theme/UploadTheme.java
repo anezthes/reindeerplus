@@ -1,7 +1,10 @@
 package com.example.theme;
 
-public class UploadTheme {
+public final class UploadTheme {
 
     public static final String ALT = "alt";
+
+    private UploadTheme() {
+    }
 
 }

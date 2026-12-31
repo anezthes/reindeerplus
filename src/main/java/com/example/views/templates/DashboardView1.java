@@ -6,11 +6,12 @@ import com.example.components.Span;
 import com.example.components.list.List;
 import com.example.components.list.MessageListItem;
 import com.example.theme.RadioButtonTheme;
-import com.example.util.BadgeVariant;
 import com.example.util.Color;
 import com.example.util.Font;
 import com.example.views.MainLayout;
 import com.example.views.components.HighlightsView;
+import com.vaadin.flow.component.badge.Badge;
+import com.vaadin.flow.component.badge.BadgeVariant;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -41,9 +42,7 @@ import java.util.Locale;
 @Route(value = "dashboard-1", layout = MainLayout.class)
 public class DashboardView1 extends Main {
 
-    public static final String ARIA_LABEL = "aria-label";
     public static final String ARIA_LABELLEDBY = "aria-labelledby";
-    public static final String STATISTICS_ID = "statistics";
     public static final String MARKET_SUMMARY_ID = "market-summary";
     public static final String TRANSACTIONS_ID = "transactions";
     public static final String ORDERS = "Orders";
@@ -131,7 +130,7 @@ public class DashboardView1 extends Main {
         highlights.add(highlight);
 
         Section section = new Section(highlights);
-        section.getElement().setAttribute(ARIA_LABEL, STATISTICS_ID);
+        section.setAriaLabel("Statistics");
         return section;
     }
 
@@ -165,7 +164,7 @@ public class DashboardView1 extends Main {
         Badge commentsBadge = new Badge();
         commentsBadge.addClassNames(LumoUtility.Position.ABSOLUTE, LumoUtility.Position.End.XSMALL,
                 LumoUtility.Position.Top.XSMALL);
-        commentsBadge.addThemeVariants(BadgeVariant.ERROR, BadgeVariant.PILL, BadgeVariant.PRIMARY, BadgeVariant.SMALL);
+        commentsBadge.addThemeVariants(BadgeVariant.DOT, BadgeVariant.ERROR);
 
         Button comments = new Button(MaterialSymbol.COMMENT.create(), e -> this.chartSidebar.open());
         comments.setAriaLabel("View comments (4)");
@@ -256,7 +255,7 @@ public class DashboardView1 extends Main {
     }
 
     private GridHeader createGridHeader() {
-        GridHeader header = new GridHeader("Transactions (8)", createGrid());
+        GridHeader header = new GridHeader("Transactions (8)");
         header.setContextActions(getContextActions());
         header.setDefaultActions(getDefaultActions());
         header.setHeadingId(TRANSACTIONS_ID);
@@ -280,7 +279,7 @@ public class DashboardView1 extends Main {
         search.setPrefixComponent(MaterialSymbol.SEARCH.create());
 
         Badge filtersBadge = new Badge("2");
-        filtersBadge.addThemeVariants(BadgeVariant.PILL, BadgeVariant.PRIMARY, BadgeVariant.SMALL);
+        filtersBadge.addThemeVariants(BadgeVariant.FILLED, BadgeVariant.SMALL);
 
         Button filters = new Button("Filters");
         filters.setSuffixComponent(filtersBadge);
@@ -339,13 +338,16 @@ public class DashboardView1 extends Main {
 
     private Component renderStatus(DashboardItem item) {
         Badge badge = new Badge(item.getStatus());
-        badge.setPrefix(MaterialSymbol.SCHEDULE);
-        if (item.getStatus().equals("Completed")) {
-            badge.addThemeVariants(BadgeVariant.SUCCESS);
-            badge.setPrefix(MaterialSymbol.CHECK);
-        } else if (item.getStatus().equals("Refunded")) {
-            badge.addThemeVariants(BadgeVariant.WARNING);
-            badge.setPrefix(MaterialSymbol.UNDO);
+        switch (item.getStatus()) {
+            case "Completed" -> {
+                badge.addThemeVariants(BadgeVariant.SUCCESS);
+                badge.setIcon(MaterialSymbol.CHECK.create());
+            }
+            case "Refunded" -> {
+                badge.addThemeVariants(BadgeVariant.WARNING);
+                badge.setIcon(MaterialSymbol.UNDO.create());
+            }
+            default -> badge.setIcon(MaterialSymbol.SCHEDULE.create());
         }
         return badge;
     }

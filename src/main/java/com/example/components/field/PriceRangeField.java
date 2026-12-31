@@ -4,22 +4,25 @@ import com.example.components.InputGroup;
 import com.example.theme.InputTheme;
 import com.vaadin.flow.component.customfield.CustomField;
 import com.vaadin.flow.component.textfield.TextField;
-import com.vaadin.flow.shared.Registration;
 
-import java.util.Optional;
+/**
+ * A field for a minimum and maximum price.
+ */
+public class PriceRangeField extends CustomField<PriceRangeField.PriceRange> {
 
-public class PriceRangeField extends CustomField {
+    private final TextField minimum;
+    private final TextField maximum;
 
     public PriceRangeField(String label) {
         setLabel(label);
 
-        TextField minimum = new TextField();
+        minimum = new TextField();
         minimum.addThemeName(InputTheme.OUTLINE);
         minimum.setAriaLabel("Minimum price");
         minimum.setPlaceholder("Min");
         minimum.setTooltipText("Minimum price");
 
-        TextField maximum = new TextField();
+        maximum = new TextField();
         maximum.addThemeName(InputTheme.OUTLINE);
         maximum.setAriaLabel("Maximum price");
         maximum.setPlaceholder("Max");
@@ -29,27 +32,16 @@ public class PriceRangeField extends CustomField {
     }
 
     @Override
-    protected Object generateModelValue() {
-        return null;
+    protected PriceRange generateModelValue() {
+        return new PriceRange(minimum.getValue(), maximum.getValue());
     }
 
     @Override
-    protected void setPresentationValue(Object o) {
-
+    protected void setPresentationValue(PriceRange priceRange) {
+        minimum.setValue(priceRange == null ? "" : priceRange.minimum());
+        maximum.setValue(priceRange == null ? "" : priceRange.maximum());
     }
 
-    @Override
-    public Registration addValueChangeListener(ValueChangeListener valueChangeListener) {
-        return null;
-    }
-
-    @Override
-    public Optional getOptionalValue() {
-        return super.getOptionalValue();
-    }
-
-    @Override
-    public void clear() {
-        super.clear();
+    public record PriceRange(String minimum, String maximum) {
     }
 }

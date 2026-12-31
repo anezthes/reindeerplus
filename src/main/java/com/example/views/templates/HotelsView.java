@@ -3,9 +3,10 @@ package com.example.views.templates;
 import com.example.components.*;
 import com.example.components.Span;
 import com.example.theme.RadioButtonTheme;
-import com.example.util.BadgeVariant;
 import com.example.util.Breakpoint;
 import com.example.views.MainLayout;
+import com.vaadin.flow.component.badge.Badge;
+import com.vaadin.flow.component.badge.BadgeVariant;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Unit;
 import com.vaadin.flow.component.button.Button;
@@ -207,7 +208,7 @@ public class HotelsView extends Main {
         title.addClassNames(FontSize.LARGE, FontWeight.MEDIUM);
 
         Badge badge = new Badge("Popular");
-        badge.addThemeVariants(BadgeVariant.PILL, BadgeVariant.SMALL);
+        badge.addThemeVariants(BadgeVariant.SMALL);
 
         Layout header = new Layout(title, badge);
         header.setAlignItems(Layout.AlignItems.CENTER);
@@ -290,7 +291,7 @@ public class HotelsView extends Main {
         RouterLink link = new RouterLink(this.getClass());
         link.addClassNames(AlignItems.CENTER, Background.CONTRAST_5, BorderRadius.MEDIUM, Display.FLEX, FontSize.SMALL,
                 FontWeight.MEDIUM, Gap.SMALL, Height.MEDIUM, Padding.Horizontal.SMALL, "lg:pe-m", TextColor.BODY,
-                "no-underline");
+                "hover:no-underline");
         link.add(MaterialSymbol.NAVIGATE_BEFORE.create(IconSize.SMALL), label);
 
         ListItem item = new ListItem(link);
@@ -334,7 +335,7 @@ public class HotelsView extends Main {
         RouterLink link = new RouterLink(this.getClass());
         link.addClassNames(AlignItems.CENTER, Background.CONTRAST_5, BorderRadius.MEDIUM, Display.FLEX, FontSize.SMALL,
                 FontWeight.MEDIUM, Gap.SMALL, Height.MEDIUM, Padding.Horizontal.SMALL, "lg:ps-m", TextColor.BODY,
-                "no-underline");
+                "hover:no-underline");
         link.add(label, MaterialSymbol.NAVIGATE_NEXT.create(IconSize.SMALL));
 
         ListItem item = new ListItem(link);

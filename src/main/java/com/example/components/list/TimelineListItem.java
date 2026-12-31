@@ -2,6 +2,7 @@ package com.example.components.list;
 
 import com.example.components.Layout;
 import com.example.components.MaterialSymbol;
+import com.example.theme.ListTheme;
 import com.example.util.Color;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Html;
@@ -22,7 +23,7 @@ public class TimelineListItem extends ListItem {
     private Span time;
 
     private TimelineListItem(MaterialSymbol symbol, Color.Background iconBackgroundColor, Color.Text iconTextColor) {
-        addClassNames("timeline");
+        getElement().getThemeList().add(ListTheme.TIMELINE);
         setIcon(symbol, iconBackgroundColor, iconTextColor);
     }
 

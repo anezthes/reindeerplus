@@ -1,16 +1,16 @@
 package com.example.views;
 
-import com.example.components.Badge;
 import com.example.components.Layout;
 import com.example.components.MaterialSymbol;
 import com.example.components.dialog.MessagesDialog;
 import com.example.components.dialog.NotificationsDialog;
 import com.example.components.dialog.UserDialog;
-import com.example.util.BadgeVariant;
 import com.example.views.ai.InputView;
 import com.example.views.components.*;
 import com.example.views.templates.*;
 import com.example.views.templates.wizard.Step1View;
+import com.vaadin.flow.component.badge.Badge;
+import com.vaadin.flow.component.badge.BadgeVariant;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
 import com.vaadin.flow.component.avatar.Avatar;
@@ -53,7 +53,7 @@ public class MainLayout extends AppLayout implements AfterNavigationObserver {
 
         Badge messageBadge = new Badge();
         messageBadge.addClassNames(Position.ABSOLUTE, Position.End.XSMALL, Position.Top.XSMALL);
-        messageBadge.addThemeVariants(BadgeVariant.SUCCESS, BadgeVariant.PILL, BadgeVariant.PRIMARY, BadgeVariant.SMALL);
+        messageBadge.addThemeVariants(BadgeVariant.DOT, BadgeVariant.SUCCESS);
 
         Button messageButton = new Button(MaterialSymbol.MESSAGE.create());
         messageButton.addClassNames(Margin.Start.AUTO);
@@ -67,7 +67,7 @@ public class MainLayout extends AppLayout implements AfterNavigationObserver {
 
         Badge notificationsBadge = new Badge();
         notificationsBadge.addClassNames(Position.ABSOLUTE, Position.End.XSMALL, Position.Top.XSMALL);
-        notificationsBadge.addThemeVariants(BadgeVariant.ERROR, BadgeVariant.PILL, BadgeVariant.PRIMARY, BadgeVariant.SMALL);
+        notificationsBadge.addThemeVariants(BadgeVariant.DOT, BadgeVariant.ERROR);
 
         Button notificationsButton = new Button(MaterialSymbol.NOTIFICATIONS.create());
         notificationsButton.addClassNames(Margin.Start.XSMALL);

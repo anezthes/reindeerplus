@@ -1,9 +1,10 @@
-@import url('./components/breadcrumb.css');
+/* Component theme variants: one file per component, remove the ones you don't need */
 @import url('./components/button.css');
 @import url('./components/checkbox.css');
+@import url('./components/input-field.css');
+@import url('./components/inline-notification.css');
 @import url('./components/input-group.css');
 @import url('./components/key-value-pairs.css');
-@import url('./components/input-field.css');
 @import url('./components/list.css');
 @import url('./components/menu-bar.css');
 @import url('./components/notification.css');
@@ -12,15 +13,21 @@
 @import url('./components/stepper.css');
 @import url('./components/tabs.css');
 @import url('./components/upload.css');
+
+/* Themes */
 @import url('./themes/carbon.css');
 @import url('./themes/compact.css');
 @import url('./themes/material/styles.css');
 @import url('./themes/radix.css');
+
+/* Icons */
+@import url('./material-symbols.css');
+
+/* Utility classes that complement Lumo's */
 @import url('./accessibility.css');
 @import url('./background.css');
 @import url('./border.css');
 @import url('./flexbox-grid.css');
 @import url('./layout.css');
-@import url('./material-symbols.css');
 @import url('./spacing.css');
 @import url('./typography.css');

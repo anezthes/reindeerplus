@@ -1,28 +1,31 @@
 package com.example.components.list;
 
+import com.example.components.HasLayoutStyles;
 import com.example.components.Layout;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Text;
-import com.vaadin.flow.theme.lumo.LumoUtility.*;
+import com.vaadin.flow.theme.lumo.LumoUtility.Background;
+import com.vaadin.flow.theme.lumo.LumoUtility.FontSize;
+import com.vaadin.flow.theme.lumo.LumoUtility.Padding;
+import com.vaadin.flow.theme.lumo.LumoUtility.TextColor;
 
-public class ListItem extends com.vaadin.flow.component.html.ListItem {
+/**
+ * A list item with a prefix, primary and secondary content, and a suffix. Empty slots are hidden.
+ */
+public class ListItem extends com.vaadin.flow.component.html.ListItem implements HasLayoutStyles {
 
-    // Style
-    protected Layout.AlignItems alignItems;
-    protected Layout.FlexDirection flexDirection;
-    protected Layout.ColumnGap colGap;
-    protected Layout.RowGap rowGap;
-
-    // Components
-    protected Layout prefix;
-    protected Layout column;
-    protected Layout primary;
-    protected Layout secondary;
-    protected Layout suffix;
+    protected final Layout prefix;
+    protected final Layout column;
+    protected final Layout primary;
+    protected final Layout secondary;
+    protected final Layout suffix;
 
     public ListItem() {
-        addClassNames(AlignItems.CENTER, Background.BASE, Display.FLEX, Gap.MEDIUM, Padding.Horizontal.MEDIUM,
-                Padding.Vertical.SMALL, Position.RELATIVE);
+        addClassNames(Background.BASE, Padding.Horizontal.MEDIUM, Padding.Vertical.SMALL);
+        setAlignItems(Layout.AlignItems.CENTER);
+        setDisplay(Layout.Display.FLEX);
+        setGap(Layout.Gap.MEDIUM);
+        setPosition(Layout.Position.RELATIVE);
 
         this.prefix = new Layout();
         this.prefix.setVisible(false);
@@ -80,131 +83,42 @@ public class ListItem extends com.vaadin.flow.component.html.ListItem {
      * Sets the prefix.
      */
     public void setPrefix(Component... components) {
-        set(this.prefix, components);
+        this.prefix.setContent(components);
     }
 
     /**
      * Sets the primary content.
      */
     public void setPrimary(Component... components) {
-        set(this.primary, components);
+        this.primary.setContent(components);
     }
 
     /**
      * Sets the primary content.
      */
     public void setPrimary(String text) {
-        this.setPrimary(new Text(text));
-    }
-
-
-    /**
-     * Sets the secondary content.
-     */
-    public void setSecondary(String text) {
-        this.setSecondary(new Text(text));
+        setPrimary(new Text(text));
     }
 
     /**
      * Sets the secondary content.
      */
     public void setSecondary(Component... components) {
-        set(this.secondary, components);
+        this.secondary.setContent(components);
+    }
+
+    /**
+     * Sets the secondary content.
+     */
+    public void setSecondary(String text) {
+        setSecondary(new Text(text));
     }
 
     /**
      * Sets the suffix.
      */
     public void setSuffix(Component... components) {
-        set(this.suffix, components);
-    }
-
-    private void set(Layout layout, Component... components) {
-        layout.removeAll();
-        if (components != null) {
-            for (Component component : components) {
-                if (component != null) {
-                    layout.add(component);
-                }
-            }
-        }
-        layout.setVisible(layout.getComponentCount() > 0);
-    }
-
-    /**
-     * Sets the item alignment.
-     */
-    public void setAlignItems(Layout.AlignItems alignItems) {
-        if (this.alignItems != null) {
-            removeClassNames(this.alignItems.getClassName());
-        }
-        addClassNames(alignItems.getClassName());
-        this.alignItems = alignItems;
-    }
-
-    /**
-     * Sets the flex direction.
-     */
-    public void setFlexDirection(Layout.FlexDirection flexDirection) {
-        if (this.flexDirection != null) {
-            removeClassNames(this.flexDirection.getClassName());
-        }
-        addClassNames(flexDirection.getClassName());
-        this.flexDirection = flexDirection;
-    }
-
-    /**
-     * Sets both the column (horizontal) and row (vertical) gap between components.
-     */
-    public void setGap(Layout.Gap gap) {
-        setColumnGap(gap);
-        setRowGap(gap);
-    }
-
-    /**
-     * Sets the column (horizontal) gap between components.
-     */
-    public void setColumnGap(Layout.Gap gap) {
-        removeColumnGap();
-        addClassNames(gap.getColumnGap().getClassName());
-        this.colGap = gap.getColumnGap();
-    }
-
-    /**
-     * Sets the row (vertical) gap between components.
-     */
-    public void setRowGap(Layout.Gap gap) {
-        removeRowGap();
-        addClassNames(gap.getRowGap().getClassName());
-        this.rowGap = gap.getRowGap();
-    }
-
-    /**
-     * Removes both the column (horizontal) and row (vertical) gap between components.
-     */
-    public void removeGap() {
-        removeColumnGap();
-        removeRowGap();
-    }
-
-    /**
-     * Removes the column (horizontal) gap between components.
-     */
-    public void removeColumnGap() {
-        if (this.colGap != null) {
-            this.removeClassName(this.colGap.getClassName());
-        }
-        this.colGap = null;
-    }
-
-    /**
-     * Removes the row (vertical) gap between components.
-     */
-    public void removeRowGap() {
-        if (this.rowGap != null) {
-            this.removeClassName(this.rowGap.getClassName());
-        }
-        this.rowGap = null;
+        this.suffix.setContent(components);
     }
 
 }

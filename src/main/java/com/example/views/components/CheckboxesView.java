@@ -1,9 +1,9 @@
 package com.example.views.components;
 
 import com.example.components.Layout;
-import com.example.components.Switch;
 import com.example.theme.CheckboxTheme;
 import com.example.views.MainLayout;
+import com.vaadin.flow.component.checkbox.Switch;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Unit;
 import com.vaadin.flow.component.checkbox.CheckboxGroup;
@@ -19,7 +19,7 @@ import com.vaadin.flow.theme.lumo.LumoUtility.TextColor;
 @Route(value = "checkboxes", layout = MainLayout.class)
 public class CheckboxesView extends ComponentView {
 
-    public static final String LOREM_IPSUM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod" +
+    public static final String LOREM_IPSUM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod " +
             "tempor.";
 
     public CheckboxesView() {
