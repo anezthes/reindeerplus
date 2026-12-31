@@ -6,8 +6,10 @@ import com.example.components.Span;
 import com.example.components.list.List;
 import com.example.components.list.MessageListItem;
 import com.example.theme.RadioButtonTheme;
+import com.example.util.Breakpoint;
 import com.example.util.Color;
 import com.example.util.Font;
+import com.example.util.Utility;
 import com.example.views.MainLayout;
 import com.example.views.components.HighlightsView;
 import com.vaadin.flow.component.badge.Badge;
@@ -29,6 +31,7 @@ import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.router.RouterLink;
 import com.vaadin.flow.theme.lumo.Lumo;
+import com.vaadin.flow.theme.lumo.LumoUtility.Divide;
 import com.vaadin.flow.theme.lumo.LumoUtility;
 import com.vaadin.flow.theme.lumo.LumoUtility.*;
 
@@ -103,7 +106,7 @@ public class DashboardView1 extends Main {
 
     private Component createHighlights() {
         Highlights highlights = new Highlights();
-        highlights.addClassNames(Border.ALL, BorderRadius.LARGE, "md:divide-x");
+        highlights.addClassNames(Border.ALL, BorderRadius.LARGE, Breakpoint.MEDIUM.prefix(Divide.X));
 
         Highlight highlight = new Highlight(
                 createIcon(MaterialSymbol.DEPLOYED_CODE, Color.Background.PRIMARY_10, Color.Text.PRIMARY),
@@ -332,7 +335,7 @@ public class DashboardView1 extends Main {
 
     private Component renderAmount(DashboardItem item) {
         Span span = new Span(item.getAmount());
-        span.addClassNames("font-mono");
+        span.addClassNames(Utility.FONT_MONO);
         return span;
     }
 

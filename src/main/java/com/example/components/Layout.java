@@ -1,5 +1,6 @@
 package com.example.components;
 
+import com.example.util.Utility;
 import com.example.util.UtilityClass;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.html.Div;
@@ -105,7 +106,7 @@ public class Layout extends Div implements HasLayoutStyles {
      * Horizontal gap sizes between grid or flex items.
      */
     public enum ColumnGap implements UtilityClass {
-        PIXEL("gap-x-px"),
+        PIXEL(Utility.GAP_X_PX),
         XSMALL(LumoUtility.Gap.Column.XSMALL),
         SMALL(LumoUtility.Gap.Column.SMALL),
         MEDIUM(LumoUtility.Gap.Column.MEDIUM),
@@ -218,7 +219,7 @@ public class Layout extends Div implements HasLayoutStyles {
      * Gap sizes for both horizontal and vertical spacing.
      */
     public enum Gap implements UtilityClass {
-        PIXEL("gap-px"),
+        PIXEL(Utility.GAP_PX),
         XSMALL(LumoUtility.Gap.XSMALL),
         SMALL(LumoUtility.Gap.SMALL),
         MEDIUM(LumoUtility.Gap.MEDIUM),
@@ -299,7 +300,7 @@ public class Layout extends Div implements HasLayoutStyles {
      * Vertical gap sizes between grid or flex items.
      */
     public enum RowGap implements UtilityClass {
-        PIXEL("gap-y-px"),
+        PIXEL(Utility.GAP_Y_PX),
         XSMALL(LumoUtility.Gap.Row.XSMALL),
         SMALL(LumoUtility.Gap.Row.SMALL),
         MEDIUM(LumoUtility.Gap.Row.MEDIUM),

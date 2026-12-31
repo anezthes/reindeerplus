@@ -1,6 +1,8 @@
 package com.example.components.nav;
 
 import com.example.components.MaterialSymbol;
+import com.example.util.Breakpoint;
+import com.example.util.Utility;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.HasTheme;
 import com.vaadin.flow.component.html.Div;
@@ -10,6 +12,9 @@ import com.vaadin.flow.router.AfterNavigationEvent;
 import com.vaadin.flow.router.AfterNavigationObserver;
 import com.vaadin.flow.router.RouterLink;
 import com.vaadin.flow.theme.lumo.LumoUtility.*;
+import com.vaadin.flow.theme.lumo.LumoUtility.Overflow;
+import com.vaadin.flow.theme.lumo.LumoUtility.TextOverflow;
+import com.vaadin.flow.theme.lumo.LumoUtility.Whitespace;
 
 /**
  * A single step in a stepper component that shows progress through a multi-step process.
@@ -111,7 +116,7 @@ public class Step extends ListItem implements AfterNavigationObserver, HasTheme 
 
     private void updateLinkClassNames() {
         this.link.getClassNames().clear();
-        this.link.addClassNames(AlignItems.CENTER, Display.FLEX, Padding.SMALL, "hover:no-underline");
+        this.link.addClassNames(AlignItems.CENTER, Display.FLEX, Padding.SMALL, Utility.HOVER_NO_UNDERLINE);
 
         if (this.small) {
             this.link.addClassNames(Gap.SMALL);
@@ -143,7 +148,7 @@ public class Step extends ListItem implements AfterNavigationObserver, HasTheme 
 
         switch (this.state) {
             case ACTIVE ->
-                    this.circle.addClassNames(Background.BASE, BorderColor.PRIMARY, "border-2", TextColor.PRIMARY);
+                    this.circle.addClassNames(Background.BASE, BorderColor.PRIMARY, Utility.BORDER_2, TextColor.PRIMARY);
             case COMPLETE ->
                     this.circle.addClassNames(Background.PRIMARY, BorderColor.PRIMARY, TextColor.PRIMARY_CONTRAST);
             case ERROR -> this.circle.addClassNames(Background.ERROR, BorderColor.ERROR, TextColor.ERROR_CONTRAST);
@@ -156,7 +161,8 @@ public class Step extends ListItem implements AfterNavigationObserver, HasTheme 
         this.label.addClassNames(FontWeight.MEDIUM);
 
         if (this.orientation != null && this.orientation.equals(Stepper.Orientation.HORIZONTAL)) {
-            this.label.addClassNames("lg:overflow-ellipsis", "lg:overflow-hidden", "lg:whitespace-nowrap");
+            this.label.addClassNames(Breakpoint.LARGE.prefix(TextOverflow.ELLIPSIS),
+                    Breakpoint.LARGE.prefix(Overflow.HIDDEN), Breakpoint.LARGE.prefix(Whitespace.NOWRAP));
         }
 
         if (this.small) {
@@ -176,7 +182,8 @@ public class Step extends ListItem implements AfterNavigationObserver, HasTheme 
         this.description.addClassNames(TextColor.SECONDARY);
 
         if (this.orientation != null && this.orientation.equals(Stepper.Orientation.HORIZONTAL)) {
-            this.description.addClassNames("lg:overflow-ellipsis", "lg:overflow-hidden", "lg:whitespace-nowrap");
+            this.description.addClassNames(Breakpoint.LARGE.prefix(TextOverflow.ELLIPSIS),
+                    Breakpoint.LARGE.prefix(Overflow.HIDDEN), Breakpoint.LARGE.prefix(Whitespace.NOWRAP));
         }
 
         if (this.small) {

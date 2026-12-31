@@ -7,6 +7,7 @@ import com.example.theme.RadioButtonTheme;
 import com.example.theme.UploadTheme;
 import com.example.util.Breakpoint;
 import com.example.util.Font;
+import com.example.util.Utility;
 import com.example.views.HomeView;
 import com.example.views.MainLayout;
 import com.vaadin.flow.component.Component;
@@ -89,7 +90,7 @@ public class FilesView extends Main {
         button.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
 
         Span icon = MaterialSymbol.UPLOAD.create(AlignItems.CENTER, Border.ALL, BorderRadius.LARGE, Display.FLEX,
-                Height.MEDIUM, JustifyContent.CENTER, Margin.Bottom.SMALL, Margin.Horizontal.AUTO, "order-first",
+                Height.MEDIUM, JustifyContent.CENTER, Margin.Bottom.SMALL, Margin.Horizontal.AUTO, Utility.ORDER_FIRST,
                 Padding.SMALL, Width.MEDIUM);
 
         Span label = new Span("or drag and drop");
@@ -106,7 +107,7 @@ public class FilesView extends Main {
 
     private Component createToolbar() {
         RadioButtonGroup<String> viewMode = new RadioButtonGroup<>();
-        viewMode.addClassNames(Padding.NONE, Width.FULL, "md:w-auto");
+        viewMode.addClassNames(Padding.NONE, Width.FULL, Breakpoint.MEDIUM.prefix(Width.AUTO));
         viewMode.addThemeNames(RadioButtonTheme.EQUAL_WIDTH, RadioButtonTheme.TOGGLE);
 
         viewMode.setAriaLabel("View mode");
@@ -127,7 +128,7 @@ public class FilesView extends Main {
         advanced.setTooltipText("Advanced search");
 
         TextField search = new TextField();
-        search.addClassNames(Flex.GROW, "md:flex-grow-0", MinWidth.NONE, Padding.Vertical.NONE);
+        search.addClassNames(Flex.GROW, Breakpoint.MEDIUM.prefix(Flex.GROW_NONE), MinWidth.NONE, Padding.Vertical.NONE);
         search.setAriaLabel("Search");
         search.setClearButtonVisible(true);
         search.setPlaceholder("Search");

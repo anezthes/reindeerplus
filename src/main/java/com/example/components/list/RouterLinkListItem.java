@@ -1,5 +1,6 @@
 package com.example.components.list;
 
+import com.example.util.Utility;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.router.RouterLink;
 import com.vaadin.flow.theme.lumo.LumoUtility.*;
@@ -15,8 +16,8 @@ public class RouterLinkListItem extends ListItem {
         // Move the content and class names to the link
         this.link = new RouterLink();
         this.link.add(this.prefix, this.column, this.suffix);
-        this.link.addClassNames(AlignItems.CENTER, Background.BASE, "hover:bg-contrast-5", Display.FLEX, Gap.MEDIUM,
-                Padding.Horizontal.MEDIUM, Padding.Vertical.SMALL, Position.RELATIVE, TextColor.BODY, "hover:no-underline");
+        this.link.addClassNames(AlignItems.CENTER, Background.BASE, Utility.HOVER_BG_CONTRAST_5, Display.FLEX, Gap.MEDIUM,
+                Padding.Horizontal.MEDIUM, Padding.Vertical.SMALL, Position.RELATIVE, TextColor.BODY, Utility.HOVER_NO_UNDERLINE);
         add(this.link);
     }
 
