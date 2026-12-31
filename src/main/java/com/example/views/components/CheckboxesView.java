@@ -3,7 +3,6 @@ package com.example.views.components;
 import com.example.components.Layout;
 import com.example.theme.CheckboxTheme;
 import com.example.views.MainLayout;
-import com.vaadin.flow.component.checkbox.Switch;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Unit;
 import com.vaadin.flow.component.checkbox.CheckboxGroup;
@@ -29,11 +28,8 @@ public class CheckboxesView extends ComponentView {
         addH2("Theme: dividers");
         add(createCheckboxGroup(CheckboxTheme.DIVIDERS));
 
-        addH2("Switch group");
+        addH2("Theme: switch");
         add(createCheckboxGroup(CheckboxTheme.SWITCH));
-
-        addH2("Switch");
-        add(new Switch("Switch"));
     }
 
     private CheckboxGroup<String> createCheckboxGroupWithDescriptions() {
