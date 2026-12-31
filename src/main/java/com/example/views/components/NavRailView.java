@@ -27,7 +27,7 @@ public class NavRailView extends ComponentView {
 
         NavRailItem home = new NavRailItem("Home", AppBarsView.class, MaterialSymbol.HOME.create());
 
-        NavRailItem messages = new NavRailItem("Messages", BreadcrumbsView.class, MaterialSymbol.MESSAGE.create());
+        NavRailItem messages = new NavRailItem("Messages", HighlightsView.class, MaterialSymbol.MESSAGE.create());
         messages.addItem(new NavRailItem("Inbox", CheckboxesView.class, MaterialSymbol.INBOX.create()));
         messages.addItem(new NavRailItem("Sent", DialogsView.class, MaterialSymbol.SEND.create()));
         messages.addItem(new NavRailItem("Trash", EmptyStatesView.class, MaterialSymbol.DELETE.create()));

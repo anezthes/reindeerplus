@@ -115,7 +115,6 @@ public class MainLayout extends AppLayout implements AfterNavigationObserver {
     private SideNav createComponentNavigation() {
         SideNav nav = new SideNav("Components");
         nav.addItem(new SideNavItem("App bars", AppBarsView.class, MaterialSymbol.TOOLBAR.create()));
-        nav.addItem(new SideNavItem("Breadcrumbs", BreadcrumbsView.class, MaterialSymbol.MORE_HORIZ.create()));
         nav.addItem(new SideNavItem("Checkboxes", CheckboxesView.class, MaterialSymbol.CHECK_BOX.create()));
         nav.addItem(new SideNavItem("Dialogs", DialogsView.class, MaterialSymbol.WEB_ASSET.create()));
         nav.addItem(new SideNavItem("Empty states", EmptyStatesView.class, MaterialSymbol.DOCUMENT_SEARCH.create()));

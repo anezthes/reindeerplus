@@ -26,7 +26,7 @@ public class TopNavView extends ComponentView {
 
         TopNavItem home = new TopNavItem("Home", AppBarsView.class, MaterialSymbol.HOME.create());
 
-        TopNavItem messages = new TopNavItem("Messages", BreadcrumbsView.class, MaterialSymbol.MESSAGE.create());
+        TopNavItem messages = new TopNavItem("Messages", HighlightsView.class, MaterialSymbol.MESSAGE.create());
         messages.addItem(new TopNavItem("Inbox", CheckboxesView.class, MaterialSymbol.INBOX.create()));
         messages.addItem(new TopNavItem("Sent", DialogsView.class, MaterialSymbol.SEND.create()));
         messages.addItem(new TopNavItem("Trash", EmptyStatesView.class, MaterialSymbol.DELETE.create()));
