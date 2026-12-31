@@ -1,7 +1,7 @@
 package com.example.views.templates;
 
 import com.example.components.*;
-import com.example.theme.MenuBarItemTheme;
+import com.example.theme.ItemTheme;
 import com.example.util.Breakpoint;
 import com.example.util.Font;
 import com.example.util.HeadingLevel;
@@ -253,7 +253,7 @@ public class CustomersView extends Main {
 
     private void createMenuItem(SubMenu menu, String text, MaterialSymbol symbol) {
         MenuItem item = menu.addItem(new Item(text, symbol, IconSize.SMALL, TextColor.SECONDARY));
-        item.addThemeNames(MenuBarItemTheme.NO_CHECKMARK);
+        item.addThemeNames(ItemTheme.NO_CHECKMARK);
     }
 
     private static class DummyItem {

@@ -10,6 +10,7 @@ import com.example.theme.InputTheme;
 import com.example.views.MainLayout;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.PageTitle;
@@ -37,6 +38,9 @@ public class InputGroupsView extends ComponentView {
         addH2("Example: input with button");
         add(createInputWithButton(false));
         add(createInputWithButton(true));
+
+        addH2("Example: button group");
+        add(createButtonGroupExample());
 
         addH2("Example: price");
         add(createPriceExample(false));
@@ -91,6 +95,33 @@ public class InputGroupsView extends ComponentView {
         button.setThemeName(ButtonTheme.OUTLINE, outline);
 
         return new InputGroup(textField, button);
+    }
+
+    private Component createButtonGroupExample() {
+        Button back = createIconButton(MaterialSymbol.ARROW_BACK, "Go back");
+        Button archive = createButton("Archive");
+        Button report = createButton("Report");
+        Button snooze = createButton("Snooze");
+        Button more = createIconButton(MaterialSymbol.MORE_HORIZ, "More options");
+
+        Layout layout = new Layout(back, new InputGroup(archive, report), new InputGroup(snooze, more));
+        layout.setGap(Layout.Gap.SMALL);
+        return layout;
+    }
+
+    private Button createButton(String text) {
+        Button button = new Button(text);
+        button.addThemeNames(ButtonTheme.OUTLINE);
+        return button;
+    }
+
+    private Button createIconButton(MaterialSymbol symbol, String label) {
+        Button button = new Button(symbol.create());
+        button.addThemeNames(ButtonTheme.OUTLINE);
+        button.addThemeVariants(ButtonVariant.LUMO_ICON);
+        button.setAriaLabel(label);
+        button.setTooltipText(label);
+        return button;
     }
 
     private Component createPriceExample(boolean outline) {

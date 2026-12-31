@@ -2,6 +2,10 @@
   border-width: 2px;
 }
 
+.border-base {
+  --lumo-utility-border-color: var(--lumo-base-color);
+}
+
 /* Divide */
 
 @media (min-width: 640px) {

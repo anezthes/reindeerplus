@@ -111,7 +111,11 @@ public class MainLayout extends AppLayout implements AfterNavigationObserver {
     private SideNav createComponentNavigation() {
         SideNav nav = new SideNav("Components");
         nav.addItem(new SideNavItem("App bars", AppBarsView.class, MaterialSymbol.TOOLBAR.create()));
+        nav.addItem(new SideNavItem("Avatars", AvatarsView.class, MaterialSymbol.ACCOUNT_CIRCLE.create()));
         nav.addItem(new SideNavItem("Checkboxes", CheckboxesView.class, MaterialSymbol.CHECK_BOX.create()));
+        nav.addItem(new SideNavItem("Combo boxes", ComboBoxesView.class, MaterialSymbol.ARROW_DROP_DOWN_CIRCLE.create()));
+        nav.addItem(new SideNavItem("Command palettes", CommandPalettesView.class, MaterialSymbol.TERMINAL.create()));
+        nav.addItem(new SideNavItem("Context menus", ContextMenusView.class, MaterialSymbol.MENU_OPEN.create()));
         nav.addItem(new SideNavItem("Dialogs", DialogsView.class, MaterialSymbol.WEB_ASSET.create()));
         nav.addItem(new SideNavItem("Empty states", EmptyStatesView.class, MaterialSymbol.DOCUMENT_SEARCH.create()));
         nav.addItem(new SideNavItem("Grids", GridsView.class, MaterialSymbol.TABLE.create()));
@@ -126,6 +130,7 @@ public class MainLayout extends AppLayout implements AfterNavigationObserver {
         nav.addItem(new SideNavItem("Radio buttons", RadioButtonsView.class, MaterialSymbol.RADIO_BUTTON_CHECKED.create()));
         nav.addItem(new SideNavItem("Search dialogs", SearchDialogsView.class, MaterialSymbol.SEARCH.create()));
         nav.addItem(new SideNavItem("Sidebar", SidebarsView.class, MaterialSymbol.VIEW_SIDEBAR.create()));
+        nav.addItem(new SideNavItem("Spinners", SpinnersView.class, MaterialSymbol.PROGRESS_ACTIVITY.create()));
         nav.addItem(new SideNavItem("Statuses", StatusesView.class, MaterialSymbol.INFO.create()));
         nav.addItem(new SideNavItem("Steppers", SteppersView.class, MaterialSymbol.STEPPERS.create()));
         nav.addItem(new SideNavItem("Tabs", TabsView.class, MaterialSymbol.TAB.create()));
