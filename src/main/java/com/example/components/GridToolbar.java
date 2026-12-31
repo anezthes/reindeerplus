@@ -1,0 +1,109 @@
+package com.example.components;
+
+import com.vaadin.flow.component.Component;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.grid.Grid;
+import com.vaadin.flow.theme.lumo.LumoUtility.Accessibility;
+import com.vaadin.flow.theme.lumo.LumoUtility.AlignContent;
+import com.vaadin.flow.theme.lumo.LumoUtility.FontWeight;
+import com.vaadin.flow.theme.lumo.LumoUtility.Margin;
+import com.vaadin.flow.theme.lumo.LumoUtility.Padding;
+import com.vaadin.flow.theme.lumo.LumoUtility.Whitespace;
+
+/**
+ * A toolbar for a grid, for example its search field and filters. While rows are selected, a second toolbar with
+ * the number of selected rows and the actions for them is laid over it.
+ * <p>
+ * Only one of the two is interactive at a time. The other one is inert, which keeps it out of the tab order, away
+ * from assistive technology and unresponsive to clicks.
+ */
+public class GridToolbar extends Layout {
+
+    public static final String GRID_TOOLBAR = "grid-toolbar";
+    public static final String GRID_TOOLBAR_SELECTION = "grid-toolbar-selection";
+
+    private final Layout content;
+    private final Layout selection;
+    private final Layout selectionActions;
+    private final Span selectionCount;
+    private final Span status;
+
+    /**
+     * Creates a toolbar for the given grid with the components to show while no rows are selected.
+     */
+    public GridToolbar(Grid<?> grid, Component... components) {
+        addClassNames(GRID_TOOLBAR);
+        setPosition(Position.RELATIVE);
+
+        this.content = new Layout(components);
+        this.content.addClassNames(Padding.Horizontal.MEDIUM, Padding.Vertical.SMALL);
+        this.content.setAlignItems(AlignItems.CENTER);
+        this.content.setFlexGrow();
+        this.content.setFlexWrap(FlexWrap.WRAP);
+        this.content.setGap(Gap.SMALL);
+
+        Button clear = new Button(MaterialSymbol.CLOSE.create(), e -> grid.deselectAll());
+        clear.addThemeVariants(ButtonVariant.LUMO_ICON, ButtonVariant.LUMO_TERTIARY);
+        clear.setAriaLabel("Clear selection");
+        clear.setTooltipText("Clear selection");
+
+        this.selectionCount = new Span("", FontWeight.MEDIUM, Whitespace.NOWRAP);
+
+        this.selectionActions = new Layout();
+        this.selectionActions.addClassNames(Margin.Start.AUTO);
+        this.selectionActions.setGap(Gap.SMALL);
+
+        // Styled in components/grid-toolbar.css
+        this.selection = new Layout(clear, this.selectionCount, this.selectionActions);
+        this.selection.addClassNames(AlignContent.CENTER, GRID_TOOLBAR_SELECTION, Padding.End.MEDIUM,
+                Padding.Start.SMALL);
+        this.selection.getElement().setAttribute("aria-label", "Selected rows");
+        this.selection.getElement().setAttribute("role", "group");
+        this.selection.setAlignItems(AlignItems.CENTER);
+        this.selection.setFlexWrap(FlexWrap.WRAP);
+        this.selection.setGap(Gap.SMALL);
+
+        // Announces the selection, as the change of toolbar is visual only
+        this.status = new Span("", Accessibility.SCREEN_READER_ONLY);
+        this.status.getElement().setAttribute("role", "status");
+
+        add(this.content, this.selection, this.status);
+
+        grid.addSelectionListener(e -> updateSelection(e.getAllSelectedItems().size(), true));
+        updateSelection(grid.getSelectedItems().size(), false);
+    }
+
+    /**
+     * Sets the actions to show while rows are selected.
+     */
+    public void setSelectionActions(Component... components) {
+        this.selectionActions.removeAll();
+        this.selectionActions.add(components);
+    }
+
+    private void updateSelection(int selectedRows, boolean announce) {
+        boolean hasSelection = selectedRows > 0;
+        setInert(this.content, hasSelection);
+        setInert(this.selection, !hasSelection);
+
+        if (hasSelection) {
+            String text = selectedRows + " selected";
+            this.selectionCount.setText(text);
+            this.status.setText(text);
+        } else if (announce) {
+            this.status.setText("Selection cleared");
+            // Keeps the focus in the toolbar if it was in the selection toolbar, for example on one of its actions
+            getElement().executeJs("if ($0.contains(document.activeElement)) $1.firstElementChild?.focus()",
+                    this.selection, this.content);
+        }
+    }
+
+    private void setInert(Component component, boolean inert) {
+        if (inert) {
+            component.getElement().setAttribute("inert", true);
+        } else {
+            component.getElement().removeAttribute("inert");
+        }
+    }
+}
