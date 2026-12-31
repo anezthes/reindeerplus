@@ -3877,7 +3877,7 @@ public enum MaterialSymbol {
         Span icon = new Span((this.name().startsWith("_") ? this.name().substring(1) : this.name()).toLowerCase());
         icon.addClassNames(MATERIAL_ICONS);
         icon.addClassNames(classNames);
-        icon.getElement().setAttribute("aria-hidden", true);
+        icon.getElement().setAttribute("aria-hidden", "true");
         return icon;
     }
 }
