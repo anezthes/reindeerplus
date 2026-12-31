@@ -14,6 +14,7 @@ import com.vaadin.flow.component.badge.BadgeVariant;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.contextmenu.ContextMenu;
+import com.vaadin.flow.component.contextmenu.ContextMenuPosition;
 import com.vaadin.flow.component.contextmenu.HasMenuItems;
 import com.vaadin.flow.component.contextmenu.MenuItem;
 import com.vaadin.flow.component.contextmenu.SubMenu;
@@ -216,6 +217,7 @@ public class GridsView extends ComponentView {
         // A context menu, as a menu bar reserves room for its overflow button and collapses in a narrow column
         ContextMenu menu = new ContextMenu(button);
         menu.setOpenOnClick(true);
+        menu.setPosition(ContextMenuPosition.BOTTOM_END);
         createMenuItem(menu, "Edit", MaterialSymbol.EDIT);
         createMenuItem(menu, "Copy", MaterialSymbol.CONTENT_COPY);
         menu.addSeparator();
