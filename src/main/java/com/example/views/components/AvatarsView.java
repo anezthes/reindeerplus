@@ -39,7 +39,7 @@ public class AvatarsView extends ComponentView {
 
         // The border separates the badge from the avatar
         Badge badge = new Badge(status);
-        badge.addClassNames(Border.ALL, Utility.BORDER_2, Utility.BORDER_BASE, BoxSizing.CONTENT, Position.ABSOLUTE,
+        badge.addClassNames(Border.ALL, Utility.Border.WIDTH_2, Utility.BorderColor.BASE, BoxSizing.CONTENT, Position.ABSOLUTE,
                 Position.Bottom.NONE, Position.End.NONE);
         badge.addThemeVariants(BadgeVariant.DOT, BadgeVariant.FILLED, variant);
         Tooltip.forComponent(badge).setText(status);

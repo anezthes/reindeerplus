@@ -116,7 +116,7 @@ public class Step extends ListItem implements AfterNavigationObserver, HasTheme 
 
     private void updateLinkClassNames() {
         this.link.getClassNames().clear();
-        this.link.addClassNames(AlignItems.CENTER, Display.FLEX, Padding.SMALL, Utility.HOVER_NO_UNDERLINE);
+        this.link.addClassNames(AlignItems.CENTER, Display.FLEX, Padding.SMALL, Utility.TextDecoration.Hover.NONE);
 
         if (this.small) {
             this.link.addClassNames(Gap.SMALL);
@@ -148,7 +148,8 @@ public class Step extends ListItem implements AfterNavigationObserver, HasTheme 
 
         switch (this.state) {
             case ACTIVE ->
-                    this.circle.addClassNames(Background.BASE, BorderColor.PRIMARY, Utility.BORDER_2, TextColor.PRIMARY);
+                    this.circle.addClassNames(Background.BASE, BorderColor.PRIMARY, Utility.Border.WIDTH_2,
+                            TextColor.PRIMARY);
             case COMPLETE ->
                     this.circle.addClassNames(Background.PRIMARY, BorderColor.PRIMARY, TextColor.PRIMARY_CONTRAST);
             case ERROR -> this.circle.addClassNames(Background.ERROR, BorderColor.ERROR, TextColor.ERROR_CONTRAST);

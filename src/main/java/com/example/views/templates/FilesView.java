@@ -90,7 +90,7 @@ public class FilesView extends Main {
         button.addThemeVariants(ButtonVariant.LUMO_TERTIARY_INLINE);
 
         Span icon = MaterialSymbol.UPLOAD.create(AlignItems.CENTER, Border.ALL, BorderRadius.LARGE, Display.FLEX,
-                Height.MEDIUM, JustifyContent.CENTER, Margin.Bottom.SMALL, Margin.Horizontal.AUTO, Utility.ORDER_FIRST,
+                Height.MEDIUM, JustifyContent.CENTER, Margin.Bottom.SMALL, Margin.Horizontal.AUTO, Utility.Order.FIRST,
                 Padding.SMALL, Width.MEDIUM);
 
         Span label = new Span("or drag and drop");

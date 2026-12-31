@@ -105,7 +105,7 @@ public class SpinnersView extends ComponentView {
     }
 
     private Component createSpinner() {
-        return MaterialSymbol.PROGRESS_ACTIVITY.create(Utility.ANIMATE_SPIN);
+        return MaterialSymbol.PROGRESS_ACTIVITY.create(Utility.Animate.SPIN);
     }
 
     /**

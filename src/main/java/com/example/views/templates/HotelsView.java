@@ -200,7 +200,7 @@ public class HotelsView extends Main {
         button.setTooltipText("Favourite");
 
         Layout image = new Layout(img, button);
-        image.addClassNames(Utility.CONTENTS);
+        image.addClassNames(Utility.Display.CONTENTS);
         image.setDisplay(Breakpoint.SMALL, Layout.Display.FLEX);
         image.setJustifyContent(Layout.JustifyContent.CENTER);
         image.setOverflow(Layout.Overflow.HIDDEN);
@@ -290,12 +290,13 @@ public class HotelsView extends Main {
 
     private ListItem createPaginationPreviousLink() {
         Span label = new Span("Previous");
-        label.addClassNames(Accessibility.SCREEN_READER_ONLY, Breakpoint.LARGE.prefix(Utility.NOT_SR_ONLY));
+        label.addClassNames(Accessibility.SCREEN_READER_ONLY,
+                Breakpoint.LARGE.prefix(Utility.Accessibility.NOT_SCREEN_READER_ONLY));
 
         RouterLink link = new RouterLink(this.getClass());
         link.addClassNames(AlignItems.CENTER, Background.CONTRAST_5, BorderRadius.MEDIUM, Display.FLEX, FontSize.SMALL,
                 FontWeight.MEDIUM, Gap.SMALL, Height.MEDIUM, Padding.Horizontal.SMALL, Breakpoint.LARGE.prefix(Padding.End.MEDIUM), TextColor.BODY,
-                Utility.HOVER_NO_UNDERLINE);
+                Utility.TextDecoration.Hover.NONE);
         link.add(MaterialSymbol.NAVIGATE_BEFORE.create(IconSize.SMALL), label);
 
         ListItem item = new ListItem(link);
@@ -334,12 +335,13 @@ public class HotelsView extends Main {
 
     private ListItem createPaginationNextLink() {
         Span label = new Span("Next");
-        label.addClassNames(Accessibility.SCREEN_READER_ONLY, Breakpoint.LARGE.prefix(Utility.NOT_SR_ONLY));
+        label.addClassNames(Accessibility.SCREEN_READER_ONLY,
+                Breakpoint.LARGE.prefix(Utility.Accessibility.NOT_SCREEN_READER_ONLY));
 
         RouterLink link = new RouterLink(this.getClass());
         link.addClassNames(AlignItems.CENTER, Background.CONTRAST_5, BorderRadius.MEDIUM, Display.FLEX, FontSize.SMALL,
                 FontWeight.MEDIUM, Gap.SMALL, Height.MEDIUM, Padding.Horizontal.SMALL, Breakpoint.LARGE.prefix(Padding.Start.MEDIUM), TextColor.BODY,
-                Utility.HOVER_NO_UNDERLINE);
+                Utility.TextDecoration.Hover.NONE);
         link.add(label, MaterialSymbol.NAVIGATE_NEXT.create(IconSize.SMALL));
 
         ListItem item = new ListItem(link);

@@ -92,7 +92,7 @@ public class GridToolbar extends Layout {
         boolean hasSelection = selectedRows > 0;
         setInert(this.content, hasSelection);
         setInert(this.selection, !hasSelection);
-        this.selection.setClassName(Utility.OPACITY_0, !hasSelection);
+        this.selection.setClassName(Utility.Opacity.NONE, !hasSelection);
 
         if (hasSelection) {
             String text = selectedRows + " selected";

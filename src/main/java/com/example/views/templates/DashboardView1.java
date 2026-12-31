@@ -335,7 +335,7 @@ public class DashboardView1 extends Main {
 
     private Component renderAmount(DashboardItem item) {
         Span span = new Span(item.getAmount());
-        span.addClassNames(Utility.FONT_MONO);
+        span.addClassNames(Utility.FontFamily.MONO);
         return span;
     }
 

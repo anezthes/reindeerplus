@@ -29,7 +29,7 @@ public class TopNav extends SideNav implements HasTheme {
     private void initStyles() {
         addThemeName(SideNavTheme.TOP);
 
-        addClassNames(LumoUtility.Border.NONE, LumoUtility.Margin.NONE, Utility.OVERFLOW_VISIBLE, LumoUtility.Padding.NONE, LumoUtility.Position.RELATIVE);
+        addClassNames(LumoUtility.Border.NONE, LumoUtility.Margin.NONE, Utility.Overflow.VISIBLE, LumoUtility.Padding.NONE, LumoUtility.Position.RELATIVE);
         getElement().setAttribute("popover", "manual");
     }
 
